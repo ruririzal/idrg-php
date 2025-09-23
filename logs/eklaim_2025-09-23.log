@@ -1,0 +1,64 @@
+{
+    "timestamp": "2025-09-23 01:13:08",
+    "method": "new_claim",
+    "request": {
+        "metadata": {
+            "method": "new_claim"
+        },
+        "data": {
+            "nomor_kartu": "0000668870010",
+            "nomor_sep": "0001R0016120507431",
+            "nomor_rm": "123-45-76",
+            "nama_pasien": "NAMA TEST PASIEN 10",
+            "tgl_lahir": "1975-06-22 00:00:00",
+            "gender": "2"
+        }
+    },
+    "response": {
+        "success": true,
+        "data": {
+            "metadata": {
+                "code": 200,
+                "message": "Ok"
+            },
+            "response": {
+                "patient_id": 18,
+                "admission_id": 1,
+                "hospital_admission_id": 32
+            }
+        },
+        "http_code": 200
+    }
+}
+{
+    "timestamp": "2025-09-23 01:13:31",
+    "method": "new_claim",
+    "request": {
+        "metadata": {
+            "method": "new_claim"
+        },
+        "data": {
+            "nomor_kartu": "0000668870008",
+            "nomor_sep": "0001R0016120507429",
+            "nomor_rm": "123-45-74",
+            "nama_pasien": "NAMA TEST PASIEN 8",
+            "tgl_lahir": "1988-04-18 00:00:00",
+            "gender": "2"
+        }
+    },
+    "response": {
+        "success": true,
+        "data": {
+            "metadata": {
+                "code": 200,
+                "message": "Ok"
+            },
+            "response": {
+                "patient_id": 19,
+                "admission_id": 1,
+                "hospital_admission_id": 33
+            }
+        },
+        "http_code": 200
+    }
+}
