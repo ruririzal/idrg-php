@@ -33,25 +33,25 @@ require_once '../config/database.php';
 try {
     // Get kunjungan_id from query parameter
     $kunjungan_id = isset($_GET['kunjungan_id']) ? (int)$_GET['kunjungan_id'] : null;
-    
+
     if (!$kunjungan_id) {
         throw new Exception('Missing required parameter: kunjungan_id');
     }
-    
+
     // Validate kunjungan_id exists
-    $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET, DB_USER, DB_PASS);
+    $pdo = getConnection();
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
+
     $stmt = $pdo->prepare("SELECT id FROM kunjungan_pasien WHERE id = ?");
     $stmt->execute([$kunjungan_id]);
-    
+
     if (!$stmt->fetch()) {
         throw new Exception('Kunjungan ID tidak ditemukan');
     }
-    
+
     // Get diagnosis data using view
     $stmt = $pdo->prepare("
-        SELECT 
+        SELECT
             id,
             kunjungan_id,
             diagnosis_order,
@@ -62,17 +62,17 @@ try {
             accpdx,
             asterisk,
             im,
-            system,
+            `system`,
             created_at,
             updated_at
-        FROM v_diagnosis_complete 
-        WHERE kunjungan_id = ? 
+        FROM v_diagnosis_complete
+        WHERE kunjungan_id = ? AND icd_code <> ''
         ORDER BY diagnosis_order ASC
     ");
-    
+
     $stmt->execute([$kunjungan_id]);
     $diagnosis_data = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    
+
     // Return success response
     echo json_encode([
         'success' => true,
@@ -83,16 +83,16 @@ try {
             'diagnosis_list' => $diagnosis_data
         ]
     ]);
-    
+
 } catch (PDOException $e) {
     error_log("Database error in get_diagnosis.php: " . $e->getMessage());
-    
+
     http_response_code(500);
     echo json_encode([
         'success' => false,
         'error' => 'Database error: ' . $e->getMessage()
     ]);
-    
+
 } catch (Exception $e) {
     http_response_code(400);
     echo json_encode([

@@ -1,0 +1,57 @@
+{
+    "timestamp": "2025-09-19 01:33:11",
+    "method": "new_claim",
+    "request": {
+        "metadata": {
+            "method": "new_claim"
+        },
+        "data": {
+            "nomor_kartu": "0000668870019",
+            "nomor_sep": "0001R0016120507440",
+            "nomor_rm": "123-45-85",
+            "nama_pasien": "NAMA TEST PASIEN 19",
+            "tgl_lahir": "1950-10-28 00:00:00",
+            "gender": "1"
+        }
+    },
+    "response": {
+        "success": true,
+        "data": {
+            "metadata": {
+                "code": 400,
+                "message": "Duplikasi nomor SEP",
+                "error_no": "E2007"
+            },
+            "duplicate": [
+                {
+                    "nama_pasien": "NAMA TEST PASIEN 19",
+                    "nomor_rm": "123-45-85",
+                    "tgl_masuk": "0000-00-00 00:00:00"
+                }
+            ]
+        },
+        "http_code": 200
+    }
+}
+{
+    "timestamp": "2025-09-19 01:33:24",
+    "method": "idrg_grouper_reedit",
+    "request": {
+        "metadata": {
+            "method": "idrg_grouper_reedit"
+        },
+        "data": {
+            "nomor_sep": "0001R0016120507440"
+        }
+    },
+    "response": {
+        "success": true,
+        "data": {
+            "metadata": {
+                "code": 200,
+                "message": "Ok"
+            }
+        },
+        "http_code": 200
+    }
+}
