@@ -4,28 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IDRG - Daftar Pasien</title>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/dody.ico">
-    
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    
+
     <style>
         body {
             background-color: #f8f9fa;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         .main-header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 30px 0;
             text-align: center;
         }
-        
+
         .section-container {
             background: white;
             border-radius: 15px;
@@ -33,7 +33,7 @@
             margin: 20px 0;
             padding: 25px;
         }
-        
+
         .section-title {
             color: #495057;
             font-weight: 600;
@@ -44,12 +44,12 @@
             align-items: center;
             font-size: 1.2rem;
         }
-        
+
         .section-title i {
             margin-right: 15px;
             font-size: 1.2rem;
         }
-        
+
         .table {
             background: white;
             border-radius: 10px;
@@ -57,7 +57,7 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             font-size: 0.9rem;
         }
-        
+
         .table th {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -66,63 +66,63 @@
             padding: 12px 10px;
             font-size: 0.85rem;
         }
-        
+
         .table td {
             vertical-align: middle;
             padding: 10px;
             border-bottom: 1px solid #e9ecef;
             font-size: 0.85rem;
         }
-        
+
         .table tbody tr:hover {
             background-color: #f8f9fa;
             transform: scale(1.01);
             transition: all 0.2s ease;
         }
-        
+
         .patient-actions {
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
         }
-        
+
         .badge-custom {
             padding: 6px 10px;
             border-radius: 15px;
             font-size: 0.75rem;
             font-weight: 500;
         }
-        
+
         .badge-inpatient {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
-        
+
         .badge-outpatient {
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
         }
-        
+
         .badge-jkn {
             background: #28a745;
             color: white;
         }
-        
+
         .badge-bpjs {
             background: #17a2b8;
             color: white;
         }
-        
+
         .badge-umum {
             background: #6c757d;
             color: white;
         }
-        
+
         .badge-asuransi {
             background: #fd7e14;
             color: white;
         }
-        
+
         .btn-action {
             padding: 6px 12px;
             border-radius: 15px;
@@ -130,29 +130,29 @@
             border: none;
             transition: all 0.3s ease;
         }
-        
+
         .btn-view {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
-        
+
         .btn-view:hover {
             background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
             color: white;
             transform: translateY(-1px);
         }
-        
+
         .btn-coding {
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
         }
-        
+
         .btn-coding:hover {
             background: linear-gradient(135deg, #e085e8 0%, #e54b5f 100%);
             color: white;
             transform: translateY(-1px);
         }
-        
+
         .stats-summary {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -160,73 +160,73 @@
             padding: 20px;
             margin-bottom: 30px;
         }
-        
+
         .stats-item {
             text-align: center;
             padding: 15px;
         }
-        
+
         .stats-number {
             font-size: 1.5rem;
             font-weight: bold;
             margin-bottom: 5px;
         }
-        
+
         .stats-label {
             font-size: 0.8rem;
             opacity: 0.9;
         }
-        
+
         .empty-state {
             text-align: center;
             padding: 60px 20px;
             color: #6c757d;
         }
-        
+
         .empty-state i {
             font-size: 3rem;
             margin-bottom: 20px;
             opacity: 0.5;
         }
-        
+
         .btn {
             font-size: 0.85rem;
         }
-        
+
         .main-header h1 {
             font-size: 1.8rem;
         }
-        
+
         .main-header .lead {
             font-size: 1rem;
         }
-        
+
         .navbar-nav .nav-link {
             font-size: 0.9rem;
         }
-        
+
         .modal-title {
             font-size: 1.1rem;
         }
-        
+
         .modal-body {
             font-size: 0.9rem;
         }
-        
+
         .modal-body h6 {
             font-size: 0.95rem;
         }
-        
+
         .modal-body table {
             font-size: 0.85rem;
         }
-        
+
         /* Tab Styling */
         .nav-tabs {
             border-bottom: 2px solid #dee2e6;
             margin-bottom: 0;
         }
-        
+
         .nav-tabs .nav-link {
             border: none;
             border-radius: 0;
@@ -236,25 +236,25 @@
             background: transparent;
             transition: all 0.3s ease;
         }
-        
+
         .nav-tabs .nav-link:hover {
             border-color: transparent;
             color: #495057;
             background-color: #f8f9fa;
         }
-        
+
         .nav-tabs .nav-link.active {
             color: #495057;
             background-color: #fff;
             border-color: #dee2e6 #dee2e6 #fff;
             border-bottom: 2px solid #667eea;
         }
-        
+
         .nav-tabs .nav-link .badge {
             font-size: 0.7rem;
             padding: 0.25em 0.5em;
         }
-        
+
         .tab-content {
             background-color: #fff;
             border: 1px solid #dee2e6;
@@ -262,16 +262,16 @@
             border-radius: 0 0 8px 8px;
             padding: 0;
         }
-        
+
         .tab-pane {
             padding: 0;
         }
-        
+
         .tab-pane .table-responsive {
             margin: 0;
             border-radius: 0;
         }
-        
+
         .tab-pane .table {
             margin-bottom: 0;
         }
@@ -308,7 +308,7 @@
                     </button>
                 </li>
             </ul>
-            
+
             <!-- Tab Content -->
             <div class="tab-content" id="patientTabsContent">
                 <!-- Rawat Inap Tab -->
@@ -341,7 +341,7 @@
                         </table>
                     </div>
                 </div>
-                
+
                 <!-- Rawat Jalan Tab -->
                 <div class="tab-pane fade" id="outpatient" role="tabpanel" aria-labelledby="outpatient-tab">
                     <div class="table-responsive mt-3">
@@ -374,7 +374,7 @@
                 </div>
             </div>
         </div>
-    
+
                 <!-- Statistics Summary -->
                 <div class="stats-summary">
             <div class="row">
@@ -442,7 +442,7 @@
             // Load patient data
             loadPatients();
         });
-        
+
         function loadPatients() {
             // Show loading state
             $('#inpatientContainer').html(`
@@ -453,7 +453,7 @@
                     </td>
                 </tr>
             `);
-            
+
             $('#outpatientContainer').html(`
                 <tr>
                     <td colspan="11" class="text-center text-muted py-4">
@@ -462,7 +462,7 @@
                     </td>
                 </tr>
             `);
-            
+
             // Fetch data from API
             $.ajax({
                 url: 'api/patients.php',
@@ -484,30 +484,30 @@
                 }
             });
         }
-        
+
         function displayPatients(patients) {
             // Store patients data globally for other functions to use
             window.currentPatients = patients;
-            
+
             // Filter pasien dengan jenis_rawat yang valid (1 atau 2)
             const validPatients = patients.filter(p => p.jenis_rawat === '1' || p.jenis_rawat === '2');
-            
+
             const inpatients = validPatients.filter(p => p.jenis_rawat === '1');
             const outpatients = validPatients.filter(p => p.jenis_rawat === '2');
-            
+
             // Log untuk debugging
             console.log('Total patients:', patients.length);
             console.log('Valid patients:', validPatients.length);
             console.log('Inpatients:', inpatients.length);
             console.log('Outpatients:', outpatients.length);
-            
+
             displayPatientList('inpatientContainer', inpatients, 'inpatient');
             displayPatientList('outpatientContainer', outpatients, 'outpatient');
         }
-        
+
         function displayPatientList(containerId, patients, type) {
             const container = $(`#${containerId}`);
-            
+
             if (patients.length === 0) {
                 container.html(`
                     <tr>
@@ -519,24 +519,24 @@
                 `);
                 return;
             }
-            
+
             let html = '';
             patients.forEach((patient, index) => {
                 html += createPatientRow(patient, index + 1, type);
             });
-            
+
             container.html(html);
         }
-        
+
         function createPatientRow(patient, index, type) {
             const jaminanBadge = getJaminanBadge(patient.jaminan_cara_bayar);
             const sepText = patient.nomor_sep || '-';
-            const dpjpShort = patient.nama_dokter && patient.nama_dokter.length > 30 ? 
-                patient.nama_dokter.substring(0, 30) + '...' : 
+            const dpjpShort = patient.nama_dokter && patient.nama_dokter.length > 30 ?
+                patient.nama_dokter.substring(0, 30) + '...' :
                 (patient.nama_dokter || '-');
             const umur = calculateAge(patient.tgl_lahir);
             const kelasText = getKelasText(patient.kelas_rawat);
-            
+
             return `
                 <tr data-patient-id="${patient.id}">
                     <td>${index}</td>
@@ -562,7 +562,7 @@
                 </tr>
             `;
         }
-        
+
         function getJaminanBadge(jaminan) {
             const badgeClass = {
                 'JKN': 'badge-jkn',
@@ -570,10 +570,10 @@
                 'UMUM': 'badge-umum',
                 'ASURANSI': 'badge-asuransi'
             }[jaminan] || 'badge-secondary';
-            
+
             return `<span class="badge badge-custom ${badgeClass}">${jaminan || 'JKN'}</span>`;
         }
-        
+
         function getKelasText(kelas) {
             const kelasMap = {
                 '1': 'Kelas 1',
@@ -582,21 +582,21 @@
             };
             return kelasMap[kelas] || 'Kelas 3';
         }
-        
+
         function calculateAge(birthDate) {
             if (!birthDate) return '-';
             const birth = new Date(birthDate);
             const today = new Date();
             let age = today.getFullYear() - birth.getFullYear();
             const monthDiff = today.getMonth() - birth.getMonth();
-            
+
             if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
                 age--;
             }
-            
+
             return age;
         }
-        
+
         function formatDate(dateTimeStr) {
             if (!dateTimeStr) return '-';
             const date = new Date(dateTimeStr);
@@ -606,7 +606,7 @@
                 year: 'numeric'
             });
         }
-        
+
         function formatDateTime(dateTimeStr) {
             if (!dateTimeStr) return '-';
             const date = new Date(dateTimeStr);
@@ -618,46 +618,46 @@
                 minute: '2-digit'
             });
         }
-        
+
         function updateStats(patients) {
             // Filter hanya pasien dengan jenis_rawat yang valid
             const validPatients = patients.filter(p => p.jenis_rawat === '1' || p.jenis_rawat === '2');
-            
+
             const total = validPatients.length;
             const inpatient = validPatients.filter(p => p.jenis_rawat === '1').length;
             const outpatient = validPatients.filter(p => p.jenis_rawat === '2').length;
             const jknBpjs = validPatients.filter(p => ['JKN', 'BPJS'].includes(p.jaminan_cara_bayar)).length;
-            
+
             $('#totalPatients').text(total);
             $('#totalInpatient').text(inpatient);
             $('#totalOutpatient').text(outpatient);
             $('#totalJKN').text(jknBpjs);
-            
+
             // Update tab badges
             $('#inpatientBadge').text(inpatient);
             $('#outpatientBadge').text(outpatient);
         }
-        
+
         function viewPatient(patientId) {
             // Find patient data
             const allPatients = getAllPatients();
             const patient = allPatients.find(p => p.id === patientId);
-            
+
             if (!patient) {
                 alert('Data pasien tidak ditemukan');
                 return;
             }
-            
+
             // Show modal with patient details
             showPatientModal(patient);
         }
-        
+
         function getAllPatients() {
             // This function now returns data from the current session
             // Data is loaded via AJAX in loadPatients()
-            return window.currentPatients || [];
+            return window.currentPatients || array();
         }
-        
+
         function showError(message) {
             // Show error message in both tables
             const errorHtml = `
@@ -672,19 +672,19 @@
                     </td>
                 </tr>
             `;
-            
+
             $('#inpatientContainer').html(errorHtml);
             $('#outpatientContainer').html(errorHtml);
         }
-        
+
         function showPatientModal(patient) {
             const jaminanBadge = getJaminanBadge(patient.jaminan_cara_bayar);
-            const jenisRawatBadge = patient.jenis_rawat === '1' ? 
-                '<span class="badge bg-primary">Rawat Inap</span>' : 
+            const jenisRawatBadge = patient.jenis_rawat === '1' ?
+                '<span class="badge bg-primary">Rawat Inap</span>' :
                 '<span class="badge bg-success">Rawat Jalan</span>';
             const kelasText = getKelasText(patient.kelas_rawat);
             const umur = calculateAge(patient.tgl_lahir);
-            
+
             const modalContent = `
                 <div class="row">
                     <div class="col-md-6">
@@ -748,7 +748,7 @@
                         </table>
                     </div>
                 </div>
-                
+
                 <div class="row mt-3">
                     <div class="col-md-6">
                         <h6 class="text-primary mb-3">
@@ -792,17 +792,17 @@
                     </div>
                 </div>
             `;
-            
+
             $('#patientModalBody').html(modalContent);
-            
+
             // Set patient ID for coding button
             $('#goToCodingBtn').attr('onclick', `goToCoding(${patient.id})`);
-            
+
             // Show modal
             const modal = new bootstrap.Modal(document.getElementById('patientModal'));
             modal.show();
         }
-        
+
         function getDischargeStatusText(status) {
             const statusMap = {
                 '1': 'Atas persetujuan dokter',
@@ -813,14 +813,14 @@
             };
             return statusMap[status] || 'Atas persetujuan dokter';
         }
-        
+
         function goToCoding(patientId) {
             // Show loading state
             const btn = $('#goToCodingBtn');
             const originalText = btn.html();
             btn.html('<i class="fas fa-spinner fa-spin me-1"></i>Mendaftarkan SEP ke E-Klaim...');
             btn.prop('disabled', true);
-            
+
             // Register new claim in E-Klaim first
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -833,21 +833,21 @@
                 success: function(response) {
                     if (response.success) {
                         console.log('E-Klaim SEP registered successfully:', response);
-                        
+
                         // Show success message
                         showSuccess('SEP berhasil didaftarkan ke E-Klaim!');
-                        
+
                         // Redirect to coding page after short delay
                         setTimeout(() => {
                             window.location.href = `coding_idrg.php?patient_id=${patientId}`;
                         }, 1500);
                     } else {
                         console.error('E-Klaim SEP registration failed:', response);
-                        
+
                         // Show error but still allow to proceed
-                        showWarning('Gagal mendaftarkan SEP ke E-Klaim: ' + (response.error || 'Unknown error') + 
+                        showWarning('Gagal mendaftarkan SEP ke E-Klaim: ' + (response.error || 'Unknown error') +
                                    '<br><br>Anda tetap dapat melanjutkan ke halaman coding.');
-                        
+
                         // Reset button
                         btn.html(originalText);
                         btn.prop('disabled', false);
@@ -855,18 +855,18 @@
                 },
                 error: function(xhr, status, error) {
                     console.error('E-Klaim request error:', error);
-                    
+
                     // Show error but still allow to proceed
-                    showWarning('Gagal terhubung ke server E-Klaim: ' + error + 
+                    showWarning('Gagal terhubung ke server E-Klaim: ' + error +
                                '<br><br>Anda tetap dapat melanjutkan ke halaman coding.');
-                    
+
                     // Reset button
                     btn.html(originalText);
                     btn.prop('disabled', false);
                 }
             });
         }
-        
+
         function showSuccess(message) {
             // Create success alert
             const alertHtml = `
@@ -876,16 +876,16 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             `;
-            
+
             // Insert at top of page
             $('body').prepend(alertHtml);
-            
+
             // Auto dismiss after 5 seconds
             setTimeout(() => {
                 $('.alert-success').fadeOut();
             }, 5000);
         }
-        
+
         function showWarning(message) {
             // Create warning alert
             const alertHtml = `
@@ -895,10 +895,10 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             `;
-            
+
             // Insert at top of page
             $('body').prepend(alertHtml);
-            
+
             // Auto dismiss after 8 seconds
             setTimeout(() => {
                 $('.alert-warning').fadeOut();

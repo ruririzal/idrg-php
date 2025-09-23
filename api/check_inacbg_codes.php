@@ -25,7 +25,7 @@ try {
         throw new Exception('Invalid JSON input');
     }
 
-    $codes = isset($input['codes']) ? $input['codes'] : [];
+    $codes = isset($input['codes']) ? $input['codes'] : array();
 
     if (empty($codes) || !is_array($codes)) {
         throw new Exception('Codes array is required');
@@ -48,7 +48,7 @@ try {
     $existingCodeList = array_column($existingCodes, 'CODE');
 
     // Determine which codes are valid and which are not
-    $result = [];
+    $result = array();
     foreach ($codes as $code) {
         $result[$code] = in_array($code, $existingCodeList);
     }

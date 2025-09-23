@@ -37,7 +37,7 @@ try {
 
     // Build query
     $sql = "SELECT id, code, code2, `description`, `system`, validcode FROM inacbg_codes WHERE 1=1";
-    $params = [];
+    $params = array();
 
     // Add search filter
     if (!empty($searchTerm)) {
@@ -79,7 +79,7 @@ try {
 
         // Build fallback query
         $fallbackSql = "SELECT id, code, code2, `description`, `system`, validcode FROM inacbg_codes WHERE `system` = 'ICD_9CM_2010'";
-        $fallbackParams = [];
+        $fallbackParams = array();
 
         if (!empty($searchTerm)) {
             $fallbackSql .= " AND (code LIKE :search OR code2 LIKE :search OR `description` LIKE :search)";
@@ -98,7 +98,7 @@ try {
     }
 
     // Format results for Select2
-    $formattedResults = [];
+    $formattedResults = array();
     foreach ($results as $row) {
         $formattedResults[] = [
             'id' => $row['id'],

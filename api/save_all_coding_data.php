@@ -35,8 +35,8 @@ try {
     }
 
     // Validate diagnosis and procedures
-    $diagnosis = isset($input['diagnosis']) ? $input['diagnosis'] : [];
-    $procedures = isset($input['procedures']) ? $input['procedures'] : [];
+    $diagnosis = isset($input['diagnosis']) ? $input['diagnosis'] : array();
+    $procedures = isset($input['procedures']) ? $input['procedures'] : array();
 
     // Check if procedures contain '#' (indicates no procedures)
     $hasNoProcedures = false;

@@ -28,7 +28,7 @@ try {
             FROM idr_codes
             WHERE 1 = 1";
 
-    $params = [];
+    $params = array();
 
     if (!empty($system)) {
         $sql .= " AND `system` = ?";

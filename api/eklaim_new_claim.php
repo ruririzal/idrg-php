@@ -239,7 +239,7 @@ try {
  */
 function handleSetClaimData($input) {
     $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
-    $claimData = isset($input['claim_data']) ? $input['claim_data'] : [];
+    $claimData = isset($input['claim_data']) ? $input['claim_data'] : array();
 
     // Log untuk debugging
     error_log("handleSetClaimData called with nomor_sep: " . $nomorSep);
@@ -679,8 +679,8 @@ function handleGetInacbgImportData($input) {
  */
 function handleSaveInacbgToImport($input) {
     $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
-    $diagnosisData = isset($input['diagnosis']) ? $input['diagnosis'] : [];
-    $procedureData = isset($input['procedure']) ? $input['procedure'] : [];
+    $diagnosisData = isset($input['diagnosis']) ? $input['diagnosis'] : array();
+    $procedureData = isset($input['procedure']) ? $input['procedure'] : array();
 
     if (empty($nomorSep)) {
         return [
@@ -811,9 +811,9 @@ function handleIdrgToInacbgImport($input) {
             // Check if metadata indicates success
             if ($metadataCode == 200) {
                 // Parse response data untuk diagnosa dan prosedur
-                $data = isset($response['data']['data']) ? $response['data']['data'] : [];
-                $diagnosisData = [];
-                $procedureData = [];
+                $data = isset($response['data']['data']) ? $response['data']['data'] : array();
+                $diagnosisData = array();
+                $procedureData = array();
 
                 // Parse diagnosa data
                 if (isset($data['diagnosa']['expanded']) && is_array($data['diagnosa']['expanded'])) {
@@ -1352,7 +1352,7 @@ function handleCreateNewClaim($input) {
  * Memastikan format data sesuai dengan yang diharapkan server E-Klaim
  */
 function normalizeClaimDataForEklaim($claimData) {
-    $normalized = [];
+    $normalized = array();
 
     // Field yang diperlukan untuk E-Klaim set_claim_data (berdasarkan Postman collection)
     $requiredFields = [
@@ -1392,7 +1392,7 @@ function normalizeClaimDataForEklaim($claimData) {
         ];
 
         // Buat tarif_rs object yang sudah dinormalisasi
-        $normalizedTarifRs = [];
+        $normalizedTarifRs = array();
         foreach ($tarifFields as $field) {
             if (isset($tarifRs[$field])) {
                 $normalizedTarifRs[$field] = (string)$tarifRs[$field];
@@ -1437,7 +1437,7 @@ function formatDiagnosaForEklaim($diagnosisData) {
         return '';
     }
 
-    $diagnosaCodes = [];
+    $diagnosaCodes = array();
     foreach ($diagnosisData as $diagnosis) {
         if (isset($diagnosis['icd_code']) && !empty($diagnosis['icd_code'])) {
             $diagnosaCodes[] = $diagnosis['icd_code'];
@@ -1456,7 +1456,7 @@ function formatProcedureForEklaim($procedureData) {
         return '';
     }
 
-    $procedureCodes = [];
+    $procedureCodes = array();
     foreach ($procedureData as $procedure) {
         if (isset($procedure['icd_code']) && !empty($procedure['icd_code'])) {
             $code = $procedure['icd_code'];
@@ -1883,12 +1883,12 @@ function handleGetImportHistory($input) {
             return [
                 'success' => true,
                 'message' => 'Tidak ada data import untuk nomor SEP ini',
-                'data' => []
+                'data' => array()
             ];
         }
 
         // Ambil detail untuk setiap import
-        $detailedHistory = [];
+        $detailedHistory = array();
         foreach ($importHistory as $import) {
             $diagnosis = $importDB->getImportDiagnosis($import['id']);
             $procedure = $importDB->getImportProcedure($import['id']);

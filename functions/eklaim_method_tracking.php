@@ -25,26 +25,26 @@ function saveEklaimMethodTracking($nomorSep, $methodCode, $status, $requestData 
     try {
         // Validasi input
         if (empty($nomorSep) || empty($methodCode) || empty($status)) {
-            return [
+            return array(
                 'success' => false,
                 'error' => 'Nomor SEP, method code, dan status harus diisi'
-            ];
+            );
         }
 
         // Validasi method code
         if (!preg_match('/^(0[1-9]|1[0-9]|2[01])$/', $methodCode)) {
-            return [
+            return array(
                 'success' => false,
                 'error' => 'Method code harus antara 01-21'
-            ];
+            );
         }
 
         // Validasi status
-        if (!in_array($status, ['pending', 'success', 'error', 'skipped'])) {
-            return [
+        if (!in_array($status, array('pending', 'success', 'error', 'skipped'))) {
+            return array(
                 'success' => false,
                 'error' => 'Status harus pending, success, error, atau skipped'
-            ];
+            );
         }
 
         // Cek apakah method sudah ada
@@ -61,10 +61,10 @@ function saveEklaimMethodTracking($nomorSep, $methodCode, $status, $requestData 
         $methodInfo = $methodStmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$methodInfo) {
-            return [
+            return array(
                 'success' => false,
                 'error' => 'Method code tidak ditemukan di mapping'
-            ];
+            );
         }
 
         $methodName = $methodInfo['method_name'];
@@ -109,17 +109,17 @@ function saveEklaimMethodTracking($nomorSep, $methodCode, $status, $requestData 
             ]);
 
             if ($result) {
-                return [
+                return array(
                     'success' => true,
                     'action' => 'updated',
                     'retry_count' => $retryCount,
                     'message' => "Method $methodCode ($methodName) berhasil diupdate"
-                ];
+                );
             } else {
-                return [
+                return array(
                     'success' => false,
                     'error' => 'Gagal update tracking method'
-                ];
+                );
             }
         } else {
             // Insert new record

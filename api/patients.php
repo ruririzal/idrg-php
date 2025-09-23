@@ -10,13 +10,13 @@ require_once '../config/database.php';
 try {
     $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET, DB_USER, DB_PASS);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
+
     // Check if specific patient ID is requested
     $patientId = isset($_GET['id']) ? $_GET['id'] : null;
-    
+
     if ($patientId) {
         // Get specific patient by ID with detail_tarif data
-        $query = "SELECT 
+        $query = "SELECT
                         kp.id,
                         kp.nomor_kartu,
                         kp.nomor_sep,
@@ -76,12 +76,12 @@ try {
                     FROM kunjungan_pasien kp
                     LEFT JOIN detail_tarif dt ON kp.id = dt.kunjungan_id
                     WHERE kp.id = :id";
-        
+
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':id', $patientId, PDO::PARAM_INT);
         $stmt->execute();
         $patient = $stmt->fetch(PDO::FETCH_ASSOC);
-        
+
         if ($patient) {
             // Format the data
             $formattedPatient = [
@@ -144,7 +144,7 @@ try {
                     'nama_layanan' => $patient['nama_layanan'] ?: null
                 ]
             ];
-            
+
             echo json_encode([
                 'success' => true,
                 'data' => $formattedPatient
@@ -158,7 +158,7 @@ try {
         }
     } else {
         // Get all patients from kunjungan_pasien table with new structure
-        $query = "SELECT 
+        $query = "SELECT
                         kp.id,
                         kp.nomor_kartu,
                         kp.nomor_sep,
@@ -194,13 +194,13 @@ try {
                         kp.created_at
                     FROM kunjungan_pasien kp
                     ORDER BY kp.tgl_masuk DESC";
-        
+
         $stmt = $pdo->prepare($query);
         $stmt->execute();
         $patients = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        
+
         // Format the data to match the expected structure
-        $formattedPatients = [];
+        $formattedPatients = array();
         foreach ($patients as $patient) {
             $formattedPatients[] = [
                 'id' => (int)$patient['id'],
@@ -238,14 +238,14 @@ try {
                 'created_at' => $patient['created_at'] ?: null
             ];
         }
-        
+
         echo json_encode([
             'success' => true,
             'data' => $formattedPatients,
             'total' => count($formattedPatients)
         ]);
     }
-    
+
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode([

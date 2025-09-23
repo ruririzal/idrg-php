@@ -99,13 +99,13 @@ class ImportCodingDB {
             $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             // Convert to associative array
-            $descriptions = [];
+            $descriptions = array();
             foreach ($results as $row) {
                 $descriptions[$row['code']] = $row['description'];
             }
 
             // Cari kode yang tidak ditemukan di inacbg_codes
-            $missingCodes = [];
+            $missingCodes = array();
             foreach ($icdCodes as $code) {
                 if (!isset($descriptions[$code])) {
                     $missingCodes[] = $code;
@@ -148,7 +148,7 @@ class ImportCodingDB {
             ], $e->getMessage());
 
             // Fallback: return codes as descriptions
-            $descriptions = [];
+            $descriptions = array();
             foreach ($icdCodes as $code) {
                 $descriptions[$code] = $code;
             }
@@ -477,33 +477,33 @@ class ImportCodingDB {
             $procedureData = $this->getImportProcedure($importLog['id']);
 
             // Format data untuk INACBG
-            $formattedDiagnosis = [];
+            $formattedDiagnosis = array();
             foreach ($diagnosisData as $diagnosis) {
-                $formattedDiagnosis[] = [
+                $formattedDiagnosis[] = array(
                     'diagnosis_type' => $diagnosis['diagnosis_type'],
                     'icd_code' => $diagnosis['icd_code'],
                     'icd_description' => $diagnosis['icd_description'],
                     'is_primary' => $diagnosis['is_primary']
-                ];
+                );
             }
 
-            $formattedProcedure = [];
+            $formattedProcedure = array();
             foreach ($procedureData as $procedure) {
-                $formattedProcedure[] = [
+                $formattedProcedure[] = array(
                     'procedure_type' => $procedure['procedure_type'],
                     'icd_code' => $procedure['icd_code'],
                     'icd_description' => $procedure['icd_description'],
                     'quantity' => $procedure['quantity'],
                     'is_primary' => $procedure['is_primary']
-                ];
+                );
             }
 
-            logWebServiceRequest("Get Latest Import Data for INACBG", [
+            logWebServiceRequest("Get Latest Import Data for INACBG", array(
                 'nomor_sep' => $nomorSep,
                 'import_log_id' => $importLog['id'],
                 'diagnosis_count' => count($formattedDiagnosis),
                 'procedure_count' => count($formattedProcedure)
-            ]);
+            ));
 
             return [
                 'success' => true,
@@ -544,7 +544,7 @@ class ImportCodingDB {
             logWebServiceError("Get Import Procedure Error", [
                 'import_log_id' => $importLogId
             ], $e->getMessage());
-            return [];
+            return array();
         }
     }
 }

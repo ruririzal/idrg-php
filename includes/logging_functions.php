@@ -7,14 +7,14 @@
  * Log web service request
  */
 function logWebServiceRequest($method, $data) {
-    $logData = [
+    $logData = array(
         'timestamp' => date('Y-m-d H:i:s'),
         'type' => 'request',
         'method' => $method,
         'data' => $data,
         'ip_address' => getClientIP(),
         'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Unknown'
-    ];
+    );
 
     // Log ke file
     logToFile('web_service_requests.log', $logData);
@@ -27,7 +27,7 @@ function logWebServiceRequest($method, $data) {
  * Log web service response
  */
 function logWebServiceResponse($method, $data, $response) {
-    $logData = [
+    $logData = array(
         'timestamp' => date('Y-m-d H:i:s'),
         'type' => 'response',
         'method' => $method,
@@ -35,7 +35,7 @@ function logWebServiceResponse($method, $data, $response) {
         'response_data' => $response,
         'ip_address' => getClientIP(),
         'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Unknown'
-    ];
+    );
 
     // Log ke file
     logToFile('web_service_responses.log', $logData);
@@ -48,7 +48,7 @@ function logWebServiceResponse($method, $data, $response) {
  * Log web service error
  */
 function logWebServiceError($method, $data, $error, $errorCode = null) {
-    $logData = [
+    $logData = array(
         'timestamp' => date('Y-m-d H:i:s'),
         'type' => 'error',
         'method' => $method,
@@ -57,7 +57,7 @@ function logWebServiceError($method, $data, $error, $errorCode = null) {
         'error_code' => $errorCode,
         'ip_address' => getClientIP(),
         'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Unknown'
-    ];
+    );
 
     // Log ke file
     logToFile('web_service_errors.log', $logData);
@@ -125,7 +125,7 @@ function logToDatabase($type, $method, $requestData, $responseData = null, $erro
  * Get client IP address
  */
 function getClientIP() {
-    $ipKeys = ['HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR', 'HTTP_FORWARDED', 'REMOTE_ADDR'];
+    $ipKeys = array('HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR', 'HTTP_FORWARDED', 'REMOTE_ADDR');
 
     foreach ($ipKeys as $key) {
         if (array_key_exists($key, $_SERVER) === true) {
@@ -184,7 +184,7 @@ function getLogStatistics($days = 7) {
         return $stmt->fetchAll();
 
     } catch (Exception $e) {
-        return [];
+        return array();
     }
 }
 
@@ -212,7 +212,7 @@ function getErrorLogs($limit = 100) {
         return $stmt->fetchAll();
 
     } catch (Exception $e) {
-        return [];
+        return array();
     }
 }
 
@@ -287,7 +287,7 @@ function getAuditTrail($table = null, $recordId = null, $limit = 100) {
         $pdo = getConnection();
 
         $sql = "SELECT * FROM audit_trail WHERE 1=1";
-        $params = [];
+        $params = array();
 
         if ($table) {
             $sql .= " AND table_name = ?";
@@ -308,7 +308,7 @@ function getAuditTrail($table = null, $recordId = null, $limit = 100) {
         return $stmt->fetchAll();
 
     } catch (Exception $e) {
-        return [];
+        return array();
     }
 }
 ?>

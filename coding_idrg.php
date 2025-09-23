@@ -8,10 +8,10 @@ require_once 'config/eklaim_config.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CODING iDRG</title>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/dody.ico">
-    
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Select2 CSS -->
@@ -21,7 +21,7 @@ require_once 'config/eklaim_config.php';
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link href="assets/coding-idrg.css" rel="stylesheet">
-  
+
 </head>
 <body>
     <!-- Header -->
@@ -59,7 +59,7 @@ require_once 'config/eklaim_config.php';
                     </div>
                 </div>
             </div>
-            
+
             <!-- Patient Details Grid -->
             <div class="row mt-2">
                 <div class="col-md-12">
@@ -121,7 +121,7 @@ require_once 'config/eklaim_config.php';
                                 <input type="hidden" id="pasienTB" value="0">
                             </div>
                         </div>
-                        
+
                         <!-- Column 2 -->
                         <div class="col-md-4">
                             <div class="row">
@@ -151,7 +151,7 @@ require_once 'config/eklaim_config.php';
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- Column 3 -->
                         <div class="col-md-4">
                             <div class="row">
@@ -210,13 +210,13 @@ require_once 'config/eklaim_config.php';
                 <i class="fas fa-money-bill-wave me-2"></i>
                 Rincian Biaya Rumah Sakit
             </h4>
-            
+
             <div class="row mb-2">
                 <div class="col-12">
                     <h6 class="text-primary mb-0">Tarif Rumah Sakit : <span id="totalTarif">Rp 0</span></h6>
                 </div>
             </div>
-            
+
             <div class="row">
                 <!-- Column 1 -->
                 <div class="col-md-4">
@@ -245,7 +245,7 @@ require_once 'config/eklaim_config.php';
                         <input type="text" class="form-control cost-input" id="alkes" value="500.000" placeholder="Masukkan jumlah">
                     </div>
                 </div>
-                
+
                 <!-- Column 2 -->
                 <div class="col-md-4">
                     <div class="mb-3">
@@ -273,7 +273,7 @@ require_once 'config/eklaim_config.php';
                         <input type="text" class="form-control cost-input" id="bmhp" value="400.000" placeholder="Masukkan jumlah">
                     </div>
                 </div>
-                
+
                 <!-- Column 3 -->
                 <div class="col-md-4">
                     <div class="mb-3">
@@ -314,7 +314,7 @@ require_once 'config/eklaim_config.php';
                           <i class="fas fa-heartbeat me-2"></i>
                           Data Klinis
                       </h4>
-                      
+
                       <div class="row justify-content-center">
                           <div class="col-md-6">
                               <label class="form-label fw-bold text-center d-block">Tekanan Darah (mmHg):</label>
@@ -333,7 +333,7 @@ require_once 'config/eklaim_config.php';
                   </div>
               </div>
           </div>
- 
+
         <!-- Diagnosa dan Prosedur Section -->
         <div id="idrgSection" class="row mt-4" style="display: none;">
             <div class="col-12">
@@ -349,7 +349,7 @@ require_once 'config/eklaim_config.php';
                                     <small class="text-warning">Minimal 1 record</small>
                                 </span>
                              </h4>
-                            
+
                             <div class="search-row">
                                 <label class="search-label">Diagnosa:</label>
                                 <div class="search-input">
@@ -358,7 +358,7 @@ require_once 'config/eklaim_config.php';
                                     </select>
                                 </div>
                             </div>
-                            
+
                             <div class="table-responsive">
                                 <table class="table" id="diagnosisTable">
                                     <thead>
@@ -393,7 +393,7 @@ require_once 'config/eklaim_config.php';
                                     <small class="text-success">0 record(s)</small>
                                 </span>
                              </h4>
-                            
+
                             <div class="search-row">
                                 <label class="search-label">Prosedur:</label>
                                 <div class="search-input">
@@ -402,7 +402,7 @@ require_once 'config/eklaim_config.php';
                                     </select>
                                 </div>
                             </div>
-                            
+
                             <div class="table-responsive">
                                 <table class="table" id="procedureTable">
                                     <thead>
@@ -429,7 +429,7 @@ require_once 'config/eklaim_config.php';
                 </div>
             </div>
         </div>
- 
+
          <!-- Action Bar -->
          <div class="section-container mt-3">
              <div class="row">
@@ -442,7 +442,7 @@ require_once 'config/eklaim_config.php';
                          </button>
                      </div>
                  </div>
-                
+
                 <!-- Hasil Grouping IDRG -->
                 <div id="groupingResults" class="mt-4" style="display: none;">
                     <div class="card">
@@ -479,10 +479,10 @@ require_once 'config/eklaim_config.php';
                                     </tbody>
                                 </table>
                             </div>
-                            
+
                             <!-- Status Indicator untuk grouping sebelumnya -->
                             <div id="groupingStatusIndicator" class="mt-3" style="display: none;"></div>
-                            
+
                             <!-- Error Message untuk diagnosa/procedure tidak benar -->
                             <div id="groupingErrorSection" class="mt-3" style="display: none;">
                                 <div class="alert alert-warning">
@@ -490,7 +490,7 @@ require_once 'config/eklaim_config.php';
                                     <strong>Perhatian:</strong> MDC dan DRG menunjukkan bahwa variabel diagnosa atau procedure tidak benar. Silakan periksa kembali data yang dimasukkan.
                                 </div>
                             </div>
-                            
+
                             <!-- Final iDRG Button -->
                             <div class="mt-3 d-flex justify-content-end">
                                 <!-- Final iDRG Button (hanya tampil jika MDC=31 dan DRG dimulai dengan 31) -->
@@ -504,7 +504,7 @@ require_once 'config/eklaim_config.php';
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Hasil Grouping INACBG -->
                 <div id="inacbgGroupingResults" class="mt-4" style="display: none;">
                     <div class="card">
@@ -595,7 +595,7 @@ require_once 'config/eklaim_config.php';
                                     </tbody>
                                 </table>
                             </div>
-                            
+
                             <!-- Final INACBG Button -->
                             <div class="mt-3 d-flex justify-content-end">
                                 <!-- Final INACBG Button -->
@@ -609,7 +609,7 @@ require_once 'config/eklaim_config.php';
                         </div>
                     </div>
                 </div>
-             
+
     </div>
 
     <!-- jQuery -->
@@ -623,16 +623,16 @@ require_once 'config/eklaim_config.php';
         // Global function to calculate LOS from dates
         function calculateLOSFromDates(tglMasuk, tglPulang) {
             if (!tglMasuk || !tglPulang) return 0;
-            
+
             const masuk = new Date(tglMasuk);
             const pulang = new Date(tglPulang);
-            
+
             // Hitung selisih dalam milidetik
             const diffTime = Math.abs(pulang - masuk);
-            
+
             // Konversi ke hari
             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-            
+
             return diffDays;
         }
 
@@ -642,14 +642,14 @@ require_once 'config/eklaim_config.php';
             $('#finalDrgSection').hide();
             $('#groupingResults').hide();
             $('#idrgSection').hide(); // Hide IDRG section initially
-            
+
             // Load patient data if patient_id is provided
             const urlParams = new URLSearchParams(window.location.search);
             const patientId = urlParams.get('patient_id');
-            
+
             if (patientId) {
                 loadPatientData(patientId);
-                
+
                 // Check grouping status setelah data pasien dimuat
                 setTimeout(function() {
                     const nomorSep = $('#noSEP').val();
@@ -666,7 +666,7 @@ require_once 'config/eklaim_config.php';
                 // Show message if no patient selected
                 showNoPatientMessage();
             }
-            
+
             // Initialize diagnosis Select2
             $('#diagnosisSelect').select2({
                 theme: 'bootstrap-5',
@@ -687,9 +687,9 @@ require_once 'config/eklaim_config.php';
                     },
                     processResults: function (data, params) {
                         if (!data.success) {
-                            return { results: [] };
+                            return { results: array() };
                         }
-                        
+
                         var results = data.data.map(function(item) {
                             return {
                                 id: item.id,
@@ -704,7 +704,7 @@ require_once 'config/eklaim_config.php';
                                 im: item.im
                             };
                         });
-                        
+
                         return {
                             results: results,
                             pagination: {
@@ -741,9 +741,9 @@ require_once 'config/eklaim_config.php';
                     },
                     processResults: function (data, params) {
                         if (!data.success) {
-                            return { results: [] };
+                            return { results: array() };
                         }
-                        
+
                         var results = data.data.map(function(item) {
                             return {
                                 id: item.id,
@@ -758,7 +758,7 @@ require_once 'config/eklaim_config.php';
                                 im: item.im
                             };
                         });
-                        
+
                         return {
                             results: results,
                             pagination: {
@@ -778,7 +778,7 @@ require_once 'config/eklaim_config.php';
             // Handle diagnosis selection
             $('#diagnosisSelect').on('select2:select', function (e) {
                 var data = e.params.data;
-                
+
                 // Check if validcode is 0
                 if (data.validcode === 0) {
                     e.preventDefault();
@@ -786,7 +786,7 @@ require_once 'config/eklaim_config.php';
                     $(this).val(null).trigger('change');
                     return false;
                 }
-                
+
                 // Check if accpdx is N (not allowed for primary diagnosis)
                 if (data.accpdx === 'N') {
                     // Check if there's already a primary diagnosis
@@ -798,7 +798,7 @@ require_once 'config/eklaim_config.php';
                     return false;
                     }
                 }
-                
+
                 // Check if asterisk is 1 (not allowed for primary diagnosis)
                 if (data.asterisk === 1) {
                     // Check if there's already a primary diagnosis
@@ -810,7 +810,7 @@ require_once 'config/eklaim_config.php';
                     return false;
                     }
                 }
-                
+
                 addDiagnosisToTable(data);
                 $(this).val(null).trigger('change');
             });
@@ -818,7 +818,7 @@ require_once 'config/eklaim_config.php';
             // Handle procedure selection
             $('#procedureSelect').on('select2:select', function (e) {
                 var data = e.params.data;
-                
+
                 // Check if validcode is 0
                 if (data.validcode === 0) {
                     e.preventDefault();
@@ -826,7 +826,7 @@ require_once 'config/eklaim_config.php';
                     $(this).val(null).trigger('change');
                     return false;
                 }
-                
+
                 // Check if accpdx is N (not allowed for primary procedure)
                 if (data.accpdx === 'N') {
                     // Check if there's already a primary procedure
@@ -838,7 +838,7 @@ require_once 'config/eklaim_config.php';
                         return false;
                     }
                 }
-                
+
                 // Check if asterisk is 1 (not allowed for primary procedure)
                 if (data.asterisk === 1) {
                     // Check if there's already a primary procedure
@@ -850,26 +850,26 @@ require_once 'config/eklaim_config.php';
                         return false;
                     }
                 }
-                
+
                 addProcedureToTable(data);
                 $(this).val(null).trigger('change');
             });
-            
-             
+
+
              $('#grouperBtn').on('click', function() {
                  processIDRG();
              });
-            
+
             // Final DRG button handler
             $(document).on('click', '#finalDrgBtn', function() {
                 performFinalIdrg();
             });
-            
+
             // Final INACBG button handler
             $(document).on('click', '#inacbgFinalDrgBtn', function() {
                 performFinalInacbg();
             });
-            
+
             // Special CMG dropdown change handlers
             $(document).on('change', '#inacbgSpecialProcedure, #inacbgSpecialProsthesis, #inacbgSpecialInvestigation, #inacbgSpecialDrug', function() {
                 // Call API grouper stage 2 to update code and tariff based on selected special CMG
@@ -881,17 +881,17 @@ require_once 'config/eklaim_config.php';
             if (item.loading) {
                 return item.text;
             }
-            
+
             if (!item.code) {
                 return item.text;
             }
-            
+
                          // Add invalid badge if validcode is 0
              var invalidBadge = '';
              if (item.validcode === 0) {
                  invalidBadge = '<span class="badge bg-danger me-2">Tidak Valid</span>';
              }
-             
+
              // Add ACCPDX badge
              var accpdxBadge = '';
              if (item.accpdx === 'Y') {
@@ -899,19 +899,19 @@ require_once 'config/eklaim_config.php';
              } else if (item.accpdx === 'N') {
                  accpdxBadge = '<span class="badge bg-warning me-2">Bukan PDX</span>';
              }
-             
+
              // Add Asterisk badge
              var asteriskBadge = '';
              if (item.asterisk === 1) {
                  asteriskBadge = '<span class="badge bg-info me-2">Asterisk (*)</span>';
              }
-             
+
              // Add IM badge
              var imBadge = '';
              if (item.im === 1) {
                  imBadge = '<span class="badge bg-secondary me-2">IM</span>';
              }
-            
+
             var markup = '<div class="select2-result-item">' +
                 '<div class="d-flex justify-content-between align-items-start">' +
                     '<div>' +
@@ -921,7 +921,7 @@ require_once 'config/eklaim_config.php';
                                          '<div>' + invalidBadge + accpdxBadge + asteriskBadge + imBadge + '</div>' +
                 '</div>' +
             '</div>';
-            
+
             return markup;
         }
 
@@ -935,13 +935,13 @@ require_once 'config/eklaim_config.php';
         // Generic function untuk menambah diagnosa ke tabel
         function addDiagnosisToTable(data, tableId = 'diagnosisTableBody', isInacbg = false) {
             var tbody = $(`#${tableId}`);
-            
+
             // Remove empty message if exists
             tbody.find('.empty-table').closest('tr').remove();
-            
+
             var rowCount = tbody.find('tr').length + 1;
             var jenis = rowCount === 1 ? 'Primary' : 'Secondary';
-            
+
             var newRow;
             if (isInacbg) {
                 // Format untuk INACBG dengan styling yang sama dengan IDRG
@@ -949,7 +949,7 @@ require_once 'config/eklaim_config.php';
                 const isValid = data.isValid !== false; // Default to true if not specified
                 const codeDisplay = data.code; // Selalu tampilkan kode tanpa "(IM tidak berlaku)"
                 const descriptionDisplay = isValid ? data.description : `${data.description} <span class="text-danger">(IM tidak berlaku)</span>`;
-                
+
                 newRow = `
                     <tr data-id="${uniqueId}" data-accpdx="${data.accpdx || 'Y'}" data-asterisk="${data.asterisk || 0}" data-validcode="${data.validcode || 1}">
                         <td><span class="badge ${rowCount === 1 ? 'bg-primary' : 'bg-secondary'}">${rowCount === 1 ? 'Primary' : 'Secondary'}</span></td>
@@ -983,20 +983,20 @@ require_once 'config/eklaim_config.php';
                     </tr>
                 `;
             }
-            
+
             tbody.append(newRow);
         }
 
         // Generic function untuk menambah prosedur ke tabel
         function addProcedureToTable(data, tableId = 'procedureTableBody', isInacbg = false) {
             var tbody = $(`#${tableId}`);
-            
+
             // Remove empty message if exists
             tbody.find('.empty-table').closest('tr').remove();
-            
+
             var rowCount = tbody.find('tr').length + 1;
             var jenis = rowCount === 1 ? 'Primary' : 'Secondary';
-            
+
             var newRow;
             if (isInacbg) {
                 // Format untuk INACBG tanpa quantity
@@ -1004,7 +1004,7 @@ require_once 'config/eklaim_config.php';
                 const isValid = data.isValid !== false; // Default to true if not specified
                 const codeDisplay = data.code; // Selalu tampilkan kode tanpa "(IM tidak berlaku)"
                 const descriptionDisplay = isValid ? data.description : `${data.description} <span class="text-danger">(IM tidak berlaku)</span>`;
-                
+
                 newRow = `
                     <tr data-id="${uniqueId}" data-accpdx="${data.accpdx || 'Y'}" data-asterisk="${data.asterisk || 0}" data-validcode="${data.validcode || 1}">
                         <td><span class="badge ${rowCount === 1 ? 'bg-primary' : 'bg-secondary'}">${rowCount === 1 ? 'Primary' : 'Secondary'}</span></td>
@@ -1041,38 +1041,38 @@ require_once 'config/eklaim_config.php';
                     </tr>
                 `;
             }
-            
+
             tbody.append(newRow);
         }
 
         function removeDiagnosis(id) {
             var tbody = $('#diagnosisTableBody');
             var targetRow = $('tr[data-id="' + id + '"]');
-            
+
             // Check if this is a primary diagnosis being removed
             var isPrimary = targetRow.find('td:nth-child(1) .badge').text().trim() === 'Primary';
-            
+
             // Remove the target row
             targetRow.remove();
-            
+
             // If primary diagnosis was removed, check for secondary diagnoses that can't become primary
             if (isPrimary) {
                 checkAndRemoveInvalidSecondaryDiagnoses();
             }
-            
+
             renumberDiagnosisTable();
         }
-        
+
         // Generic function untuk menghapus row dari tabel
         function removeTableRow(button, tableId) {
             $(button).closest('tr').remove();
-            
+
             // Show empty message if no rows left
             const tableBody = $(`#${tableId}`);
             if (tableBody.find('tr').length === 0) {
                 const colspan = tableId.includes('Procedure') ? 5 : 4;
                 const emptyMessage = tableId.includes('Procedure') ? 'Belum ada prosedur yang dipilih' : 'Belum ada diagnosa yang dipilih';
-                
+
                 tableBody.append(`
                     <tr>
                         <td colspan="${colspan}" class="empty-table">
@@ -1083,27 +1083,27 @@ require_once 'config/eklaim_config.php';
                 `);
             }
         }
-        
+
         function checkAndRemoveInvalidSecondaryDiagnoses() {
             var tbody = $('#diagnosisTableBody');
             var rows = tbody.find('tr:not(.empty-table)');
-            var removedDiagnoses = [];
-            
+            var removedDiagnoses = array();
+
             // Check if there are any remaining diagnoses
             if (rows.length === 0) {
                 return;
             }
-            
+
             // Check if the first diagnosis can become primary
             var firstRow = rows.first();
             var firstAccpdx = firstRow.attr('data-accpdx');
             var firstAsterisk = firstRow.attr('data-asterisk');
-            
+
             // If the first diagnosis can become primary, no need to remove anything
             if (firstAccpdx === 'Y' && firstAsterisk === '0') {
                 return;
             }
-            
+
             // If the first diagnosis can't become primary, remove all diagnoses that can't become primary
             rows.each(function() {
                 var row = $(this);
@@ -1111,7 +1111,7 @@ require_once 'config/eklaim_config.php';
                 var asterisk = row.attr('data-asterisk');
                 var code = row.find('td:nth-child(2) .code-badge').text();
                 var description = row.find('td:nth-child(3)').text();
-                
+
                 // Check if this diagnosis can't become primary
                 if (accpdx === 'N' || asterisk === '1') {
                     removedDiagnoses.push({
@@ -1122,7 +1122,7 @@ require_once 'config/eklaim_config.php';
                     row.remove();
                 }
             });
-            
+
             // Show notification if any diagnoses were removed
             if (removedDiagnoses.length > 0) {
                 var message = 'Diagnosa berikut dihapus karena tidak dapat dijadikan primary diagnosis:\n\n';
@@ -1130,66 +1130,66 @@ require_once 'config/eklaim_config.php';
                     message += `• ${diagnosis.code} - ${diagnosis.description} (${diagnosis.reason})\n`;
                 });
                 message += '\nDiagnosa dengan accpdx=N atau asterisk=1 tidak dapat menjadi primary diagnosis.';
-                
+
                 showError(message);
             }
         }
-         
+
          function makePrimary(id) {
              var tbody = $('#diagnosisTableBody');
              var targetRow = $('tr[data-id="' + id + '"]');
-             
+
              if (targetRow.length > 0) {
                  // Check if the diagnosis has accpdx=N or asterisk=1 (not allowed for primary)
                  var accpdx = targetRow.attr('data-accpdx');
                  var asterisk = targetRow.attr('data-asterisk');
-                 
+
                  if (accpdx === 'N') {
                      showError('Diagnosa dengan accpdx=N tidak dapat dijadikan primary diagnosis');
                      return;
                  }
-                 
+
                  if (asterisk === '1') {
                      showError('Diagnosa dengan asterisk=1 (kode asterisk) tidak dapat dijadikan primary diagnosis');
                      return;
                  }
-                 
+
                  // Move the target row to the top
                  tbody.prepend(targetRow);
-                 
+
                  // Renumber all rows
                  renumberDiagnosisTable();
-                 
+
                  // Show success message
                  showSuccessMessage('Diagnosa berhasil dijadikan primary!');
              }
          }
-         
+
          function makePrimaryProcedure(id) {
              var tbody = $('#procedureTableBody');
              var targetRow = $('tr[data-id="' + id + '"]');
-             
+
              if (targetRow.length > 0) {
                  // Check if the procedure has accpdx=N or asterisk=1 (not allowed for primary)
                  var accpdx = targetRow.attr('data-accpdx');
                  var asterisk = targetRow.attr('data-asterisk');
-                 
+
                  if (accpdx === 'N') {
                      showError('Prosedur dengan accpdx=N tidak dapat dijadikan primary procedure');
                      return;
                  }
-                 
+
                  if (asterisk === '1') {
                      showError('Prosedur dengan asterisk=1 (kode asterisk) tidak dapat dijadikan primary procedure');
                      return;
                  }
-                 
+
                  // Move the target row to the top
                  tbody.prepend(targetRow);
-                 
+
                  // Renumber all rows
                  renumberProcedureTable();
-                 
+
                  // Show success message
                  showSuccessMessage('Prosedur berhasil dijadikan primary!');
              }
@@ -1198,41 +1198,41 @@ require_once 'config/eklaim_config.php';
         function removeProcedure(id) {
             var tbody = $('#procedureTableBody');
             var targetRow = $('tr[data-id="' + id + '"]');
-            
+
             // Check if this is a primary procedure being removed
             var isPrimary = targetRow.find('td:nth-child(1) .badge').text().trim() === 'Primary';
-            
+
             // Remove the target row
             targetRow.remove();
-            
+
             // If primary procedure was removed, check for secondary procedures that can't become primary
             if (isPrimary) {
                 checkAndRemoveInvalidSecondaryProcedures();
             }
-            
+
             renumberProcedureTable();
         }
-        
+
         function checkAndRemoveInvalidSecondaryProcedures() {
             var tbody = $('#procedureTableBody');
             var rows = tbody.find('tr:not(.empty-table)');
-            var removedProcedures = [];
-            
+            var removedProcedures = array();
+
             // Check if there are any remaining procedures
             if (rows.length === 0) {
                 return;
             }
-            
+
             // Check if the first procedure can become primary
             var firstRow = rows.first();
             var firstAccpdx = firstRow.attr('data-accpdx');
             var firstAsterisk = firstRow.attr('data-asterisk');
-            
+
             // If the first procedure can become primary, no need to remove anything
             if (firstAccpdx === 'Y' && firstAsterisk === '0') {
                 return;
             }
-            
+
             // If the first procedure can't become primary, remove all procedures that can't become primary
             rows.each(function() {
                 var row = $(this);
@@ -1240,7 +1240,7 @@ require_once 'config/eklaim_config.php';
                 var asterisk = row.attr('data-asterisk');
                 var code = row.find('td:nth-child(2) .code-badge').text();
                 var description = row.find('td:nth-child(3)').text();
-                
+
                 // Check if this procedure can't become primary
                 if (accpdx === 'N' || asterisk === '1') {
                     removedProcedures.push({
@@ -1251,7 +1251,7 @@ require_once 'config/eklaim_config.php';
                     row.remove();
                 }
             });
-            
+
             // Show notification if any procedures were removed
             if (removedProcedures.length > 0) {
                 var message = 'Prosedur berikut dihapus karena tidak dapat dijadikan primary procedure:\n\n';
@@ -1259,7 +1259,7 @@ require_once 'config/eklaim_config.php';
                     message += `• ${procedure.code} - ${procedure.description} (${procedure.reason})\n`;
                 });
                 message += '\nProsedur dengan accpdx=N atau asterisk=1 tidak dapat menjadi primary procedure.';
-                
+
                 showError(message);
             }
         }
@@ -1267,7 +1267,7 @@ require_once 'config/eklaim_config.php';
         function renumberDiagnosisTable() {
             var tbody = $('#diagnosisTableBody');
             var rows = tbody.find('tr');
-            
+
             if (rows.length === 0) {
                 tbody.html(`
                     <tr>
@@ -1279,22 +1279,22 @@ require_once 'config/eklaim_config.php';
                 `);
                 return;
             }
-            
+
             rows.each(function(index) {
                 var row = $(this);
                 var rowNumber = index + 1;
-                
+
                 // Update jenis (Primary/Secondary)
                 var jenisCell = row.find('td:nth-child(1)');
                 var jenis = rowNumber === 1 ? 'Primary' : 'Secondary';
                 var badgeClass = rowNumber === 1 ? 'bg-primary' : 'bg-secondary';
-                
+
                 jenisCell.html(`<span class="badge ${badgeClass}">${jenis}</span>`);
-                 
+
                  // Update action buttons
                  var actionCell = row.find('td:nth-child(4)');
                  var dataId = row.attr('data-id');
-                 
+
                  if (rowNumber === 1) {
                      // Primary diagnosis - only remove button
                      actionCell.html(`
@@ -1307,7 +1307,7 @@ require_once 'config/eklaim_config.php';
                      var accpdx = row.attr('data-accpdx');
                      var asterisk = row.attr('data-asterisk');
                      var makePrimaryButton = '';
-                     
+
                      if (accpdx !== 'N' && asterisk !== '1') {
                          makePrimaryButton = `
                          <button class="btn btn-sm btn-outline-primary me-1" onclick="makePrimary(${dataId})" title="Jadikan Primary">
@@ -1315,7 +1315,7 @@ require_once 'config/eklaim_config.php';
                          </button>
                          `;
                      }
-                     
+
                      actionCell.html(`
                          ${makePrimaryButton}
                          <button class="btn-remove" onclick="removeDiagnosis(${dataId})">
@@ -1329,7 +1329,7 @@ require_once 'config/eklaim_config.php';
         function renumberProcedureTable() {
             var tbody = $('#procedureTableBody');
             var rows = tbody.find('tr');
-            
+
             if (rows.length === 0) {
                 tbody.html(`
                     <tr>
@@ -1341,22 +1341,22 @@ require_once 'config/eklaim_config.php';
                 `);
                 return;
             }
-            
+
             rows.each(function(index) {
                 var row = $(this);
                 var rowNumber = index + 1;
-                
+
                 // Update jenis (Primary/Secondary)
                 var jenisCell = row.find('td:nth-child(1)');
                 var jenis = rowNumber === 1 ? 'Primary' : 'Secondary';
                 var badgeClass = rowNumber === 1 ? 'bg-primary' : 'bg-secondary';
-                
+
                 jenisCell.html(`<span class="badge ${badgeClass}">${jenis}</span>`);
-                 
+
                  // Update action buttons
                  var actionCell = row.find('td:nth-child(5)');
                  var dataId = row.attr('data-id');
-                 
+
                  if (rowNumber === 1) {
                      // Primary procedure - only remove button
                      actionCell.html(`
@@ -1369,7 +1369,7 @@ require_once 'config/eklaim_config.php';
                      var accpdx = row.attr('data-accpdx');
                      var asterisk = row.attr('data-asterisk');
                      var makePrimaryButton = '';
-                     
+
                      if (accpdx !== 'N' && asterisk !== '1') {
                          makePrimaryButton = `
                          <button class="btn btn-sm btn-outline-primary me-1" onclick="makePrimaryProcedure(${dataId})" title="Jadikan Primary">
@@ -1377,7 +1377,7 @@ require_once 'config/eklaim_config.php';
                          </button>
                          `;
                      }
-                     
+
                      actionCell.html(`
                          ${makePrimaryButton}
                          <button class="btn-remove" onclick="removeProcedure(${dataId})">
@@ -1387,13 +1387,13 @@ require_once 'config/eklaim_config.php';
                  }
              });
          }
-        
+
                  function loadPatientData(patientId) {
             // Show loading state
             $('#patientInfoSection').show();
             $('#costSection').show();
             $('#patientName').text('Memuat data pasien...');
-            
+
             // Fetch patient data from API
             $.ajax({
                 url: `api/patients.php?id=${patientId}`,
@@ -1402,7 +1402,7 @@ require_once 'config/eklaim_config.php';
                 success: function(response) {
                     if (response.success) {
                         displayPatientInfo(response.data);
-                        
+
                         // Load INACBG import data after patient data is loaded
                         const nomorSep = response.data.nomor_sep;
                         if (nomorSep) {
@@ -1424,13 +1424,13 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
                  function displayPatientInfo(patient) {
              // Update patient header
              const gender = patient.gender === 'L' ? 'LAKI-LAKI' : 'PEREMPUAN';
              const birthDate = patient.tgl_lahir ? new Date(patient.tgl_lahir).toLocaleDateString('id-ID') : 'Tidak Diketahui';
              $('#patientName').text(`${patient.nomor_kartu || 'A002122'} ${patient.nama_pasien} ${gender} ${birthDate}`);
-             
+
             // Update form fields with patient data
             $('#jaminanSelect').val(patient.jaminan_cara_bayar || 'JKN');
             $(`input[name="jenisRawat"][value="${patient.jenis_rawat || '2'}"]`).prop('checked', true);
@@ -1440,21 +1440,21 @@ require_once 'config/eklaim_config.php';
              // Set kode tarif berdasarkan jenis rawat
             const jenisRawat = $('input[name="jenisRawat"]:checked').val();
             let defaultKodeTarif = 'AP'; // Default untuk rawat jalan
-            
+
             if (jenisRawat === '1') { // Rawat Inap
                 defaultKodeTarif = 'AP'; // TARIF RS KELAS A PEMERINTAH
             } else if (jenisRawat === '2') { // Rawat Jalan
                 defaultKodeTarif = 'AP'; // TARIF RS KELAS A PEMERINTAH
             }
-            
+
             $('#kodeTarifSelect').val(patient.kode_tarif || defaultKodeTarif);
              $('#noPeserta').val(patient.nomor_kartu || '0000097208276');
              $('#noSEP').val(patient.nomor_sep || 'UJICOBA6');
-             
+
              // Update dates
              const tglMasuk = patient.tgl_masuk ? new Date(patient.tgl_masuk) : new Date();
              const tglPulang = patient.tgl_pulang ? new Date(patient.tgl_pulang) : new Date();
-             
+
              // Format datetime-local input (YYYY-MM-DDTHH:MM)
              function formatDateTimeLocal(date) {
                  const year = date.getFullYear();
@@ -1464,64 +1464,64 @@ require_once 'config/eklaim_config.php';
                  const minutes = String(date.getMinutes()).padStart(2, '0');
                  return `${year}-${month}-${day}T${hours}:${minutes}`;
              }
-             
+
              // Set datetime-local values
              $('#tanggalMasuk').val(formatDateTimeLocal(tglMasuk));
              $('#tanggalPulang').val(formatDateTimeLocal(tglPulang));
-             
+
              // Update display text for reference
              $('#tanggalRawat').text(`Masuk : ${tglMasuk.toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'})} ${tglMasuk.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'})}`);
-             
+
              // Add hidden field for display text
              if (!$('#tanggalRawat').length) {
                  $('<div class="form-control-plaintext" id="tanggalRawat" style="display: none;"></div>').insertAfter('#tanggalMasuk');
              }
-             
+
              // Update LOS
              $('#losDisplay').text(`${patient.los_hari || 1} hari`);
-             
+
             // Add event listeners for date changes to calculate LOS automatically
             $('#tanggalMasuk, #tanggalPulang').on('change', function() {
                 calculateLOS();
-                
+
                 // If jenis rawat is Jalan, update tanggal pulang to match tanggal masuk
                 if ($('input[name="jenisRawat"]:checked').val() === '2') {
                     $('#tanggalPulang').val($('#tanggalMasuk').val());
                 }
             });
-            
+
             // Add event listener for jenis rawat change to update kelas rawat options
             $('input[name="jenisRawat"]').on('change', function() {
                 updateKelasRawatOptions();
                 updateTanggalPulangStatus();
                 updateKodeTarifByJenisRawat();
             });
-            
+
             // Function to update kode tarif based on jenis rawat
             function updateKodeTarifByJenisRawat() {
                 const jenisRawat = $('input[name="jenisRawat"]:checked').val();
                 let defaultKodeTarif = 'AP'; // Default untuk rawat jalan
-                
+
                 if (jenisRawat === '1') { // Rawat Inap
                     defaultKodeTarif = 'AP'; // TARIF RS KELAS A PEMERINTAH
                 } else if (jenisRawat === '2') { // Rawat Jalan
                     defaultKodeTarif = 'AP'; // TARIF RS KELAS A PEMERINTAH
                 }
-                
+
                 // Set kode tarif jika belum ada atau jika perlu diupdate
                 if (!$('#kodeTarifSelect').val() || $('#kodeTarifSelect').val() === 'DS') {
                     $('#kodeTarifSelect').val(defaultKodeTarif);
                 }
             }
-            
+
             // Function to update kelas rawat options based on jenis rawat
             function updateKelasRawatOptions() {
                 const jenisRawat = $('input[name="jenisRawat"]:checked').val();
                 const kelasRawatSelect = $('#kelasRawatSelect');
-                
+
                 // Clear existing options
                 kelasRawatSelect.empty();
-                
+
                 if (jenisRawat === '2') { // Rawat Jalan
                     kelasRawatSelect.append('<option value="3">Kelas Regular</option>');
                     kelasRawatSelect.append('<option value="1">Kelas Eksekutif</option>');
@@ -1532,19 +1532,19 @@ require_once 'config/eklaim_config.php';
                     kelasRawatSelect.append('<option value="1">Kelas 1</option>');
                     kelasRawatSelect.val('3'); // Default to Kelas 3
                 }
-                
+
                 // Update kelas hak display
                 const kelasRawat = kelasRawatSelect.val();
                 const kelasText = getKelasText(kelasRawat, jenisRawat);
                 $('#kelasHak').text(kelasText);
             }
-            
+
             // Function to update tanggal pulang based on jenis rawat
             function updateTanggalPulangStatus() {
                 const jenisRawat = $('input[name="jenisRawat"]:checked').val();
                 const tanggalPulangInput = $('#tanggalPulang');
                 const tanggalMasukInput = $('#tanggalMasuk');
-                
+
                 if (jenisRawat === '2') { // Rawat Jalan
                     tanggalPulangInput.prop('disabled', true);
                     // Set tanggal pulang sama dengan tanggal masuk
@@ -1554,17 +1554,17 @@ require_once 'config/eklaim_config.php';
                     tanggalPulangInput.prop('disabled', false);
                     tanggalPulangInput.removeClass('bg-light');
                 }
-                
+
                 // Recalculate LOS after changing tanggal pulang status
                 calculateLOS();
             }
-            
+
             // Initialize kelas rawat options based on current jenis rawat
             updateKelasRawatOptions();
-            
+
             // Initialize tanggal pulang status based on current jenis rawat
             updateTanggalPulangStatus();
-            
+
             // Add event listener for kelas rawat change to update display
             $('#kelasRawatSelect').on('change', function() {
                 const jenisRawat = $('input[name="jenisRawat"]:checked').val();
@@ -1572,24 +1572,24 @@ require_once 'config/eklaim_config.php';
                 const kelasText = getKelasText(kelasRawat, jenisRawat);
                 $('#kelasHak').text(kelasText);
             });
-             
+
              // Function to calculate LOS - moved to global scope
              // calculateLOSFromDates function moved outside document.ready for global access
-            
+
             function calculateLOS() {
                  const tglMasuk = $('#tanggalMasuk').val();
                  const tglPulang = $('#tanggalPulang').val();
                  const jenisRawat = $('input[name="jenisRawat"]:checked').val();
-                 
+
                  if (jenisRawat === '2') { // Rawat Jalan
                      $('#losDisplay').text('0 hari');
                      return;
                  }
-                 
+
                  if (tglMasuk && tglPulang) {
                      const masuk = new Date(tglMasuk);
                      const pulang = new Date(tglPulang);
-                     
+
                      if (pulang > masuk) {
                          const diffTime = Math.abs(pulang - masuk);
                          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
@@ -1601,23 +1601,23 @@ require_once 'config/eklaim_config.php';
                      $('#losDisplay').text('0 hari');
                  }
              }
-             
+
              // Update ADL Score and Sub Acute
              $('#adlSubAcute').val(patient.adl_sub_acute || '');
              $('#adlChronic').val(patient.adl_chronic || '');
              $('#subAcute').val(patient.adl_sub_acute || '');
-             
+
              // Update age
              const age = calculateAge(patient.tgl_lahir);
              $('#umurDisplay').text(`${age} tahun`);
-             
+
              // Update discharge status
              $('#caraPulangSelect').val(patient.discharge_status || '1');
-             
+
             // Update class
             const kelasText = getKelasText(patient.kelas_rawat, patient.jenis_rawat);
             $('#kelasHak').text(kelasText);
-            
+
             // Update kelas rawat dropdown after setting jenis rawat
             setTimeout(function() {
                 updateKelasRawatOptions();
@@ -1626,10 +1626,10 @@ require_once 'config/eklaim_config.php';
                 const updatedKelasText = getKelasText(patient.kelas_rawat || '3', patient.jenis_rawat || '2');
                 $('#kelasHak').text(updatedKelasText);
             }, 100);
-             
+
              // Update chronic
              $('#chronicDisplay').text('-');
-             
+
              // Update clinical data if available
              if (patient.sistole) {
                  $('#sistole').val(patient.sistole);
@@ -1637,14 +1637,14 @@ require_once 'config/eklaim_config.php';
              if (patient.diastole) {
                  $('#diastole').val(patient.diastole);
              }
-             
+
             // Set default covid status to '0' (checkbox removed)
-             
+
              // Update rincian biaya dari database
              if (patient.detail_tarif) {
                  const tarif = patient.detail_tarif;
-                 
-                 
+
+
                  // Update field-field rincian biaya
                  $('#prosedurNonBedah').val((tarif.prosedur_non_bedah || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
                  $('#prosedurBedah').val((tarif.prosedur_bedah || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
@@ -1664,7 +1664,7 @@ require_once 'config/eklaim_config.php';
                  $('#alkes').val((tarif.alkes || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
                  $('#bmhp').val((tarif.bmhp || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
                  $('#sewaAlat').val((tarif.sewa_alat || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
-                 
+
                  // Update total tarif
                  if (tarif.total_tarif > 0) {
                      $('#totalTarif').text(`Rp ${(tarif.total_tarif).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`);
@@ -1676,40 +1676,40 @@ require_once 'config/eklaim_config.php';
                  // Jika tidak ada data detail_tarif, gunakan nilai default
                  calculateTotalCost();
              }
-             
+
              // Show IDRG section (diagnosa dan prosedur)
              $('#idrgSection').show();
-             
+
              // Load saved diagnosis and procedure data
              loadSavedDiagnosisData(patient.id);
              loadSavedProcedureData(patient.id);
-             
+
              // Check if grouping has been done before (method 07)
              checkPreviousGroupingResult(patient.nomor_sep);
          }
-         
+
          // Helper function untuk mendeteksi error grouping
          function isGroupingError(mdcDescription, drgDescription, mdcNumber, drgCode) {
              // Deteksi error untuk MDC description yang lebih luas
              const mdcErrorKeywords = ['ungroupable', 'unrelated', 'invalid', 'error', 'not valid'];
-             const isMdcError = mdcErrorKeywords.some(keyword => 
+             const isMdcError = mdcErrorKeywords.some(keyword =>
                  mdcDescription.toLowerCase().includes(keyword.toLowerCase())
              );
-             
+
              // Deteksi error untuk DRG description yang lebih luas
              const drgErrorKeywords = ['not valid', 'unrelated', 'ungroupable', 'invalid', 'error'];
-             const isDrgError = drgErrorKeywords.some(keyword => 
+             const isDrgError = drgErrorKeywords.some(keyword =>
                  drgDescription.toLowerCase().includes(keyword.toLowerCase())
              );
-             
+
             // Cek kondisi khusus untuk MDC 36 (invalid) dan selain itu valid
             const invalidMdcCode = '36';
             const isValidResult = mdcNumber !== invalidMdcCode && drgCode;
-             
+
             // Return true jika ada error dan bukan kondisi valid (MDC bukan 36)
             return (isMdcError || isDrgError) && !isValidResult;
          }
-         
+
          // Helper function untuk apply error styling
          function applyErrorStyling(mdcElement, drgElement, mdcNumberElement, drgCodeElement, isError) {
              if (isError) {
@@ -1724,7 +1724,7 @@ require_once 'config/eklaim_config.php';
                  drgCodeElement.removeClass('text-danger');
              }
          }
-         
+
          // Helper function untuk show/hide sections
          function toggleGroupingSections(showErrorSection, showFinalDrgButton) {
              if (showFinalDrgButton) {
@@ -1738,11 +1738,11 @@ require_once 'config/eklaim_config.php';
                  $('#groupingErrorSection').hide();
              }
          }
-         
+
          // Function to check if grouping has been done before
          function checkPreviousGroupingResult(nomorSep) {
              if (!nomorSep) return;
-             
+
              $.ajax({
                  url: 'api/check_grouping_status.php',
                  method: 'POST',
@@ -1755,18 +1755,18 @@ require_once 'config/eklaim_config.php';
                  success: function(response) {
                      if (response.success && response.data) {
                          console.log('Previous grouping found:', response.data);
-                         
+
                          // Parse response_data
                          let responseData = null;
                          try {
-                             responseData = typeof response.data.response_data === 'string' 
-                                 ? JSON.parse(response.data.response_data) 
+                             responseData = typeof response.data.response_data === 'string'
+                                 ? JSON.parse(response.data.response_data)
                                  : response.data.response_data;
                          } catch (e) {
                              console.error('Error parsing response_data:', e);
                              return;
                          }
-                         
+
                         // Display previous grouping result
                         // Check if responseData has the correct structure
                         if (responseData && responseData.data && responseData.data.response_idrg) {
@@ -1787,20 +1787,20 @@ require_once 'config/eklaim_config.php';
                  }
              });
          }
-         
+
          // Function to display previous grouping result
          function displayPreviousGroupingResult(responseData) {
              // Show the results section
              $('#groupingResults').show();
-             
+
              // Populate basic information
              $('#groupingInfo').text('INACBG @ 5 Sep 2025 22:28 - 1.0.24 / 0.2.1664.202505111134');
-             
+
              // Set jenis rawat berdasarkan data form
              const jenisRawat = $('input[name="jenisRawat"]:checked').val();
              const tglMasuk = $('#tanggalMasuk').val();
              const tglPulang = $('#tanggalPulang').val();
-             
+
              let jenisRawatText = '';
              if (jenisRawat === '1') {
                  // Rawat Inap - hitung LOS
@@ -1815,62 +1815,62 @@ require_once 'config/eklaim_config.php';
              } else {
                  jenisRawatText = 'Tidak Diketahui';
              }
-             
+
              $('#groupingJenisRawat').text(jenisRawatText);
              $('#groupingStatus').text('normal');
-             
+
              // Populate MDC dan DRG dari response data
              const mdcDescription = responseData.response_idrg?.mdc_description || 'N/A';
              const mdcNumber = responseData.response_idrg?.mdc_number || 'N/A';
              const drgDescription = responseData.response_idrg?.drg_description || 'N/A';
              const drgCode = responseData.response_idrg?.drg_code || 'N/A';
-             
+
              const mdcElement = $('#groupingMDC');
              const drgElement = $('#groupingDRG');
              const mdcNumberElement = $('#groupingMDCNumber');
              const drgCodeElement = $('#groupingDRGCode');
-             
+
              mdcElement.text(mdcDescription);
              drgElement.text(drgDescription);
              mdcNumberElement.text(mdcNumber);
              drgCodeElement.text(drgCode);
-             
+
              // Deteksi error menggunakan helper function
              const isError = isGroupingError(mdcDescription, drgDescription, mdcNumber, drgCode);
-             
+
              // Apply error styling
              applyErrorStyling(mdcElement, drgElement, mdcNumberElement, drgCodeElement, isError);
-             
+
              // Tentukan section yang akan ditampilkan
              const showErrorSection = isError;
              const showFinalDrgButton = !isError;
-             
+
              // Show/hide sections menggunakan helper function
              toggleGroupingSections(showErrorSection, showFinalDrgButton);
-             
+
              // Update final iDRG status
              updateFinalIdrgStatus();
-             
+
              console.log('Previous grouping result displayed successfully');
          }
-        
+
         function calculateAge(birthDate) {
             if (!birthDate) return 24; // Default age
             const birth = new Date(birthDate);
             const today = new Date();
             let age = today.getFullYear() - birth.getFullYear();
             const monthDiff = today.getMonth() - birth.getMonth();
-            
+
             if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
                 age--;
             }
-            
+
             return age;
         }
-        
+
         function loadInacbgImportData(nomorSep) {
             console.log('Loading INACBG import data for nomor_sep:', nomorSep);
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 method: 'POST',
@@ -1882,22 +1882,22 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('INACBG import data response:', response);
-                    
+
                     if (response.success && response.data) {
                         console.log('INACBG import data found, populating tables...');
                         console.log('Diagnosis data structure:', response.data.diagnosis);
                         console.log('Procedure data structure:', response.data.procedure);
-                        
+
                         // Populate INACBG diagnosis table
                         if (response.data.diagnosis && response.data.diagnosis.length > 0) {
                             populateInacbgDiagnosisFromImport(response.data.diagnosis);
                         }
-                        
+
                         // Populate INACBG procedure table
                         if (response.data.procedure && response.data.procedure.length > 0) {
                             populateInacbgProcedureFromImport(response.data.procedure);
                         }
-                        
+
                         console.log('INACBG import data loaded successfully');
                     } else {
                         console.log('No INACBG import data found for nomor_sep:', nomorSep);
@@ -1908,23 +1908,23 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function populateInacbgDiagnosisFromImport(diagnosisData) {
             console.log('Populating INACBG diagnosis from import data:', diagnosisData);
-            
+
             // Clear existing data
             $('#inacbgDiagnosisTableBody').empty();
-            
+
             if (diagnosisData.length === 0) {
                 $('#inacbgDiagnosisTableBody').html('<tr class="empty-table"><td colspan="3" class="text-center text-muted">Tidak ada data diagnosa</td></tr>');
                 return;
             }
-            
+
             // Add each diagnosis
             diagnosisData.forEach((diagnosis, index) => {
                 const jenisText = diagnosis.is_primary == 1 ? 'Primary' : 'Secondary';
                 const jenisClass = diagnosis.is_primary == 1 ? 'bg-primary' : 'bg-secondary';
-                
+
                 const row = `
                     <tr>
                         <td>
@@ -1944,23 +1944,23 @@ require_once 'config/eklaim_config.php';
                 $('#inacbgDiagnosisTableBody').append(row);
             });
         }
-        
+
         function populateInacbgProcedureFromImport(procedureData) {
             console.log('Populating INACBG procedure from import data:', procedureData);
-            
+
             // Clear existing data
             $('#inacbgProcedureTableBody').empty();
-            
+
             if (procedureData.length === 0) {
                 $('#inacbgProcedureTableBody').html('<tr class="empty-table"><td colspan="4" class="text-center text-muted">Tidak ada data prosedur</td></tr>');
                 return;
             }
-            
+
             // Add each procedure
             procedureData.forEach((procedure, index) => {
                 const jenisText = procedure.is_primary == 1 ? 'Primary' : 'Secondary';
                 const jenisClass = procedure.is_primary == 1 ? 'bg-primary' : 'bg-secondary';
-                
+
                 const row = `
                     <tr>
                         <td>
@@ -1981,13 +1981,13 @@ require_once 'config/eklaim_config.php';
                 $('#inacbgProcedureTableBody').append(row);
             });
         }
-        
+
         function getKelasText(kelas, jenisRawat = null) {
             // Jika jenis rawat tidak disediakan, coba ambil dari radio button
             if (!jenisRawat) {
                 jenisRawat = $('input[name="jenisRawat"]:checked').val() || '2';
             }
-            
+
             if (jenisRawat === '2') { // Rawat Jalan
                 const kelasMap = {
                     '1': 'Kelas Eksekutif',
@@ -2003,7 +2003,7 @@ require_once 'config/eklaim_config.php';
                 return kelasMap[kelas] || 'Kelas 3';
             }
         }
-        
+
         // Function to convert currency format to number
         function parseCurrencyValue(value) {
             if (!value || value === '') return 0;
@@ -2011,7 +2011,7 @@ require_once 'config/eklaim_config.php';
             const cleanValue = value.toString().replace(/[^\d]/g, '');
             return parseInt(cleanValue) || 0;
         }
-        
+
         function calculateTotalCost() {
             const costs = [
                 parseCurrencyValue($('#prosedurNonBedah').val()),
@@ -2033,7 +2033,7 @@ require_once 'config/eklaim_config.php';
                 parseCurrencyValue($('#obatKemoterapi').val()),
                 parseCurrencyValue($('#sewaAlat').val())
             ];
-            
+
             const total = costs.reduce((sum, cost) => sum + cost, 0);
             // Format total dengan titik sebagai separator ribuan (format Indonesia)
             $('#totalTarif').text(`Rp ${total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`);
@@ -2064,7 +2064,7 @@ require_once 'config/eklaim_config.php';
                 calculateTotalCost();
             }
         });
-        
+
         function showNoPatientMessage() {
             const message = `
                 <div class="section-container">
@@ -2081,7 +2081,7 @@ require_once 'config/eklaim_config.php';
             `;
             $('.container').prepend(message);
         }
-        
+
         function showPatientNotFound() {
             const message = `
                 <div class="section-container">
@@ -2098,7 +2098,7 @@ require_once 'config/eklaim_config.php';
             `;
             $('.container').prepend(message);
         }
-        
+
         function showError(message) {
             const errorMessage = `
                 <div class="section-container">
@@ -2118,7 +2118,7 @@ require_once 'config/eklaim_config.php';
 
         function setDiagnosaToEklaim(nomorSep) {
             // Collect diagnosa dari tabel
-            const diagnoses = [];
+            const diagnoses = array();
             $('#diagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -2126,14 +2126,14 @@ require_once 'config/eklaim_config.php';
                     diagnoses.push(code);
                 }
             });
-            
+
             if (diagnoses.length === 0) {
                 showError('Tidak ada diagnosa yang dipilih');
                 return;
             }
-            
+
             const diagnosaString = diagnoses.join('#');
-            
+
             // Kirim diagnosa ke E-Klaim
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -2148,7 +2148,7 @@ require_once 'config/eklaim_config.php';
             .then(function(response) {
                 if (response.success) {
                     console.log('Diagnosa berhasil diset ke E-Klaim:', response.data);
-                    
+
                     // Lanjutkan dengan set prosedur
                     setProcedureToEklaim(nomorSep);
                 } else {
@@ -2160,16 +2160,16 @@ require_once 'config/eklaim_config.php';
                 showError('Gagal set diagnosa ke E-Klaim: ' + (error.responseJSON?.error || error.message));
             });
         }
-        
+
         function setProcedureToEklaim(nomorSep) {
             // Collect prosedur dari tabel
-            const procedures = [];
+            const procedures = array();
             $('#procedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
                     const code = row.find('td:nth-child(2) .code-badge').text();
                     const quantity = row.find('td:nth-child(4) input').val() || 1;
-                    
+
                     if (parseInt(quantity) > 1) {
                         procedures.push(code + '+' + quantity + '#' + code);
                     } else {
@@ -2177,14 +2177,14 @@ require_once 'config/eklaim_config.php';
                     }
                 }
             });
-            
+
             if (procedures.length === 0) {
                 showError('Tidak ada prosedur yang dipilih');
                 return;
             }
-            
+
             const procedureString = procedures.join('#');
-            
+
             // Kirim prosedur ke E-Klaim
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -2209,10 +2209,10 @@ require_once 'config/eklaim_config.php';
                 showError('Gagal set prosedur ke E-Klaim: ' + (error.responseJSON?.error || error.message));
             });
         }
-        
+
         function formatDateTime(dateTimeString) {
             if (!dateTimeString) return '';
-            
+
             // Convert datetime-local format (YYYY-MM-DDTHH:MM) to standard format (YYYY-MM-DD HH:MM:SS)
             const date = new Date(dateTimeString);
             const year = date.getFullYear();
@@ -2221,23 +2221,23 @@ require_once 'config/eklaim_config.php';
             const hours = String(date.getHours()).padStart(2, '0');
             const minutes = String(date.getMinutes()).padStart(2, '0');
             const seconds = String(date.getSeconds()).padStart(2, '0');
-            
+
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
-        
+
         function checkGroupingStatus(nomorSep) {
             console.log('Checking grouping status for nomor_sep:', nomorSep);
-            
+
             // First check E-Klaim tracking status (prioritas utama) - SEQUENTIAL
             checkEklaimTrackingStatus(nomorSep).then(function() {
                 // After E-Klaim tracking check is complete, then check grouping status from kunjungan_pasien table
                 checkKunjunganPasienStatus(nomorSep);
             });
         }
-        
+
         function checkKunjunganPasienStatus(nomorSep) {
             console.log('Checking kunjungan_pasien status for nomor_sep:', nomorSep);
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 method: 'POST',
@@ -2249,7 +2249,7 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('Grouping status from kunjungan_pasien:', response);
-                    
+
                     // Only proceed if E-Klaim tracking doesn't show final_idrg
                     if (!isFinalIdrgCompleted && response.success && response.data) {
                         console.log('Processing grouping status from kunjungan_pasien because final_idrg not completed');
@@ -2258,16 +2258,16 @@ require_once 'config/eklaim_config.php';
                             // Parse grouping result
                             const result = JSON.parse(status.grouping_result);
                             console.log('Parsed grouping result from kunjungan_pasien:', result);
-                            
+
                             // Check if grouping result is valid (MDC bukan 36)
                             const mdcNumber = result.data?.response_idrg?.mdc_number;
                             const drgCode = result.data?.response_idrg?.drg_code;
-                            
+
                             console.log('MDC Number:', mdcNumber, 'DRG Code:', drgCode);
-                            
+
                             const invalidMdcCode = '36';
                             const isValidResult = mdcNumber !== invalidMdcCode && drgCode;
-                            
+
                             if (isValidResult) {
                                 console.log('Valid grouping result found, but final_idrg not completed - NOT showing Final iDRG button');
                                 console.log('Form should remain editable since final_idrg is not completed');
@@ -2278,7 +2278,7 @@ require_once 'config/eklaim_config.php';
                                 $('#finalDrgSection').hide();
                                 ensureFormIsEditable(); // Ensure form is editable
                             }
-                            
+
                             // Always display previous grouping result
                             // Adjust data structure to match displayGroupingResults expectations
                             const adjustedResult = {
@@ -2311,13 +2311,13 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         // Global flag to track if final_idrg is already completed
         let isFinalIdrgCompleted = false;
-        
+
         function checkEklaimTrackingStatus(nomorSep) {
             console.log('Checking E-Klaim tracking status for nomor_sep:', nomorSep);
-            
+
             return $.ajax({
                 url: 'api/check_eklaim_tracking.php',
                 method: 'POST',
@@ -2328,34 +2328,34 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('E-Klaim tracking response:', response);
-                    
+
                     if (response.success && response.final_idrg_success) {
                         console.log('Final iDRG already completed - showing INACBG section and making form read-only');
-                        
+
                         // Set global flag
                         isFinalIdrgCompleted = true;
-                        
+
                         // Apply final iDRG status
                         applyFinalIdrgStatus(response.final_idrg_record);
-                        
+
                         // Check for INACBG stage 1 results
                         checkInacbgStage1Results(nomorSep);
-                        
+
                         // Check for iDRG grouping results
                         checkIdrgGroupingResults(nomorSep);
-                        
+
                     } else {
                         console.log('Final iDRG not completed yet - normal flow');
                         console.log('Tracking summary:', response.tracking_summary);
                         isFinalIdrgCompleted = false;
-                        
+
                         // Check if there are any errors in the tracking
                         if (response.tracking_summary && response.tracking_summary.failed_methods > 0) {
                             console.log('There are failed methods in E-Klaim tracking');
                             // You might want to show a warning or handle this case
                         }
                     }
-                    
+
                     // Always check for iDRG grouping results regardless of final_idrg_success status
                     // because grouping data might be available even if final iDRG is not completed
                     console.log('=== ALWAYS CHECKING iDRG GROUPING RESULTS ON PAGE LOAD ===');
@@ -2366,17 +2366,17 @@ require_once 'config/eklaim_config.php';
                     console.log('Response text:', xhr.responseText);
                     // Continue with normal flow if tracking check fails
                     isFinalIdrgCompleted = false;
-                    
+
                     // Even if tracking check fails, still try to load iDRG grouping results
                     console.log('=== CHECKING iDRG GROUPING RESULTS DESPITE TRACKING ERROR ===');
                     checkIdrgGroupingResults(nomorSep);
                 }
             });
         }
-        
+
         function checkInacbgStage1Results(nomorSep) {
             console.log('Checking INACBG Stage 1 results for nomor_sep:', nomorSep);
-            
+
             $.ajax({
                 url: 'api/check_eklaim_tracking.php',
                 method: 'POST',
@@ -2388,17 +2388,17 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('INACBG Stage 1 tracking response:', response);
-                    
+
                     if (response.success && response.method_record && response.method_record.status === 'success') {
                         console.log('INACBG Stage 1 completed - displaying results');
-                        
+
                         // Parse response data
                         const responseData = JSON.parse(response.method_record.response_data);
                         console.log('INACBG Stage 1 response data:', responseData);
-                        
+
                         // Display INACBG grouping results
                         displayInacbgGroupingResults(responseData);
-                        
+
                     } else {
                         console.log('INACBG Stage 1 not completed or failed');
                     }
@@ -2408,13 +2408,13 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
-        
+
+
         function checkIdrgGroupingResults(nomorSep) {
             console.log('=== CHECKING iDRG GROUPING RESULTS ===');
             console.log('Nomor SEP:', nomorSep);
             console.log('Method Code: 07 (grouping_idrg)');
-            
+
             $.ajax({
                 url: 'api/check_eklaim_tracking.php',
                 method: 'POST',
@@ -2429,7 +2429,7 @@ require_once 'config/eklaim_config.php';
                     console.log('Full response:', response);
                     console.log('Response success:', response.success);
                     console.log('Method record exists:', !!response.method_record);
-                    
+
                     if (response.method_record) {
                         console.log('Method record details:');
                         console.log('- Method code:', response.method_record.method_code);
@@ -2439,51 +2439,51 @@ require_once 'config/eklaim_config.php';
                         console.log('- Response data type:', typeof response.method_record.response_data);
                         console.log('- Response data length:', response.method_record.response_data ? response.method_record.response_data.length : 'N/A');
                     }
-                    
+
                     if (response.success && response.method_record && response.method_record.status === 'success') {
                         console.log('=== iDRG GROUPING COMPLETED - PARSING RESPONSE DATA ===');
-                        
+
                         try {
                             // Parse response data
                             console.log('Raw response_data:', response.method_record.response_data);
                             console.log('Raw response_data type:', typeof response.method_record.response_data);
-                            
+
                             let responseData = JSON.parse(response.method_record.response_data);
                             console.log('First parse result:', responseData);
                             console.log('First parse result type:', typeof responseData);
-                            
+
                             // Check if grouping_result is a JSON string that needs further parsing
                             if (responseData.data && responseData.data.grouping_result && typeof responseData.data.grouping_result === 'string') {
                                 console.log('=== DETECTED DOUBLE JSON ENCODING ===');
                                 console.log('grouping_result (string):', responseData.data.grouping_result);
-                                
+
                                 try {
                                     const parsedGroupingResult = JSON.parse(responseData.data.grouping_result);
                                     console.log('Parsed grouping_result:', parsedGroupingResult);
-                                    
+
                                     // Replace the string with parsed object
                                     responseData.data.grouping_result = parsedGroupingResult;
                                     console.log('Updated responseData after parsing grouping_result:', responseData);
-                                    
+
                                 } catch (groupingParseError) {
                                     console.error('Error parsing grouping_result:', groupingParseError);
                                     console.error('grouping_result string:', responseData.data.grouping_result);
                                 }
                             }
-                            
+
                             console.log('Final responseData:', responseData);
                             console.log('Final responseData type:', typeof responseData);
-                            
+
                             // Display iDRG grouping results
                             console.log('Calling displayIdrgGroupingResults with final parsed data...');
                             displayIdrgGroupingResults(responseData);
-                            
+
                         } catch (parseError) {
                             console.error('=== ERROR PARSING RESPONSE DATA ===');
                             console.error('Parse error:', parseError);
                             console.error('Raw response_data that failed to parse:', response.method_record.response_data);
                         }
-                        
+
                     } else {
                         console.log('=== iDRG GROUPING NOT COMPLETED OR FAILED ===');
                         console.log('Response success:', response.success);
@@ -2502,13 +2502,13 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function displayIdrgGroupingResults(responseData) {
             console.log('=== DISPLAYING iDRG GROUPING RESULTS ===');
             console.log('Full responseData:', responseData);
             console.log('ResponseData type:', typeof responseData);
             console.log('ResponseData keys:', Object.keys(responseData || {}));
-            
+
             try {
                 // Log structure analysis
                 console.log('--- Analyzing response structure ---');
@@ -2518,7 +2518,7 @@ require_once 'config/eklaim_config.php';
                     console.log('responseData.data.response_idrg exists:', !!responseData.data.response_idrg);
                     console.log('responseData.data.grouping_result exists:', !!responseData.data.grouping_result);
                     console.log('responseData.data.grouping_result type:', typeof responseData.data.grouping_result);
-                    
+
                     if (responseData.data.grouping_result) {
                         console.log('responseData.data.grouping_result keys:', Object.keys(responseData.data.grouping_result));
                         console.log('responseData.data.grouping_result.data exists:', !!responseData.data.grouping_result.data);
@@ -2528,10 +2528,10 @@ require_once 'config/eklaim_config.php';
                         }
                     }
                 }
-                
+
                 // Extract iDRG data from response - handle both structures
                 let idrgData = null;
-                
+
                 // Try direct path first
                 if (responseData.data?.response_idrg) {
                     idrgData = responseData.data.response_idrg;
@@ -2545,40 +2545,40 @@ require_once 'config/eklaim_config.php';
                 console.log('--- Extracted iDRG Data ---');
                 console.log('idrgData:', idrgData);
                 console.log('idrgData type:', typeof idrgData);
-                
+
                 if (idrgData) {
                     console.log('idrgData keys:', Object.keys(idrgData));
-                    
+
                     // Show iDRG grouping results section
                     console.log('--- Showing groupingResults section ---');
                     console.log('groupingResults element exists:', $('#groupingResults').length > 0);
                     console.log('groupingResults element:', $('#groupingResults')[0]);
                     $('#groupingResults').show();
                     console.log('groupingResults section is now visible');
-                    
+
                     // Check if all required elements exist
                     console.log('--- Checking required elements ---');
                     console.log('groupingMDC element exists:', $('#groupingMDC').length > 0);
                     console.log('groupingMDCNumber element exists:', $('#groupingMDCNumber').length > 0);
                     console.log('groupingDRG element exists:', $('#groupingDRG').length > 0);
                     console.log('groupingDRGCode element exists:', $('#groupingDRGCode').length > 0);
-                    
+
                     // Populate iDRG grouping results
                     console.log('--- Populating grouping results fields ---');
-                    
+
                     // Info field
                     $('#groupingInfo').text('iDRG Grouping Results');
                     console.log('✓ Set groupingInfo: "iDRG Grouping Results"');
-                    
+
                     // Jenis Rawat field
                     $('#groupingJenisRawat').text('Rawat Inap');
                     console.log('✓ Set groupingJenisRawat: "Rawat Inap"');
-                    
+
                     // MDC information
                     console.log('--- Setting MDC information ---');
                     console.log('idrgData.mdc_number:', idrgData.mdc_number);
                     console.log('idrgData.mdc_description:', idrgData.mdc_description);
-                    
+
                     if (idrgData.mdc_number) {
                         $('#groupingMDCNumber').text(idrgData.mdc_number);
                         console.log('✓ Set groupingMDCNumber to:', idrgData.mdc_number);
@@ -2587,7 +2587,7 @@ require_once 'config/eklaim_config.php';
                         console.log('✗ mdc_number not found in idrgData');
                         $('#groupingMDCNumber').text('N/A');
                     }
-                    
+
                     if (idrgData.mdc_description) {
                         $('#groupingMDC').text(idrgData.mdc_description);
                         console.log('✓ Set groupingMDC to:', idrgData.mdc_description);
@@ -2596,12 +2596,12 @@ require_once 'config/eklaim_config.php';
                         console.log('✗ mdc_description not found in idrgData');
                         $('#groupingMDC').text('N/A');
                     }
-                    
+
                     // DRG information
                     console.log('--- Setting DRG information ---');
                     console.log('idrgData.drg_code:', idrgData.drg_code);
                     console.log('idrgData.drg_description:', idrgData.drg_description);
-                    
+
                     if (idrgData.drg_code) {
                         $('#groupingDRGCode').text(idrgData.drg_code);
                         console.log('✓ Set groupingDRGCode to:', idrgData.drg_code);
@@ -2610,7 +2610,7 @@ require_once 'config/eklaim_config.php';
                         console.log('✗ drg_code not found in idrgData');
                         $('#groupingDRGCode').text('N/A');
                     }
-                    
+
                     if (idrgData.drg_description) {
                         $('#groupingDRG').text(idrgData.drg_description);
                         console.log('✓ Set groupingDRG to:', idrgData.drg_description);
@@ -2619,11 +2619,11 @@ require_once 'config/eklaim_config.php';
                         console.log('✗ drg_description not found in idrgData');
                         $('#groupingDRG').text('N/A');
                     }
-                    
+
                     // Status
                     $('#groupingStatus').text('Berhasil');
                     console.log('✓ Set groupingStatus: "Berhasil"');
-                    
+
                     // Log final state
                     console.log('--- Final field values ---');
                     console.log('groupingInfo:', $('#groupingInfo').text());
@@ -2633,7 +2633,7 @@ require_once 'config/eklaim_config.php';
                     console.log('groupingDRGCode:', $('#groupingDRGCode').text());
                     console.log('groupingDRG:', $('#groupingDRG').text());
                     console.log('groupingStatus:', $('#groupingStatus').text());
-                    
+
                     console.log('=== iDRG GROUPING RESULTS DISPLAYED SUCCESSFULLY ===');
                 } else {
                     console.log('=== NO iDRG DATA FOUND IN RESPONSE ===');
@@ -2644,7 +2644,7 @@ require_once 'config/eklaim_config.php';
                         console.log('- Available keys in responseData.data:', Object.keys(responseData.data));
                     }
                 }
-                
+
             } catch (error) {
                 console.error('=== ERROR DISPLAYING iDRG GROUPING RESULTS ===');
                 console.error('Error:', error);
@@ -2653,11 +2653,11 @@ require_once 'config/eklaim_config.php';
                 console.error('ResponseData that caused error:', responseData);
             }
         }
-        
+
         // Test function untuk debugging - dapat dipanggil dari console browser
         function testDisplayIdrgGroupingResults() {
             console.log('=== TESTING DISPLAY iDRG GROUPING RESULTS ===');
-            
+
             // Test data sesuai dengan JSON yang diberikan
             const testData = {
                 "success": true,
@@ -2685,17 +2685,17 @@ require_once 'config/eklaim_config.php';
                     "grouping_error_message": null
                 }
             };
-            
+
             console.log('Test data:', testData);
             displayIdrgGroupingResults(testData);
         }
-        
+
         // Expose test function to global scope
         window.testDisplayIdrgGroupingResults = testDisplayIdrgGroupingResults;
-        
+
         function ensureFormIsEditable() {
             console.log('Ensuring form is editable - final_idrg not completed');
-            
+
             // Re-enable all form inputs
             $('#jaminanSelect').prop('disabled', false);
             $('input[name="jenisRawat"]').prop('disabled', false);
@@ -2710,45 +2710,45 @@ require_once 'config/eklaim_config.php';
             $('#adlSubAcute').prop('readonly', false);
             $('#adlChronic').prop('readonly', false);
             $('#caraPulangSelect').prop('disabled', false);
-            
+
             // Re-enable cost inputs
             $('.cost-input').prop('readonly', false);
-            
+
             // Re-enable diagnosis and procedure selects
             $('#diagnosisSelect').prop('disabled', false);
             $('#procedureSelect').prop('disabled', false);
-            
+
             // Remove visual indication that form is read-only
             $('.form-control-plaintext').addClass('form-control form-select');
             $('.form-control-plaintext').removeClass('form-control-plaintext');
-            
+
             // Ensure Grouping button is in normal state
             const grouperBtn = $('#grouperBtn');
             grouperBtn.html('<i class="fas fa-cogs me-1"></i>Grouping');
             grouperBtn.removeClass('btn-warning').addClass('btn-primary');
             grouperBtn.off('click').on('click', processIDRG);
-            
+
             // Hide INACBG section
             $('#inacbgSection').hide();
-            
+
             // Hide status indicator
             $('#groupingStatusIndicator').hide();
-            
+
         }
-        
+
         function applyFinalIdrgStatus(finalIdrgRecord) {
             // Make form read-only
             makeFormReadOnly();
-            
+
             // Change Grouping button to "Edit Ulang iDRG"
             changeGroupingButtonToEdit();
-            
+
             // Show INACBG section
             showInacbgSection();
-            
+
             // Show grouping results if available
             $('#groupingResults').show();
-            
+
             // Update status indicator
             const statusIndicator = $('#groupingStatusIndicator');
             statusIndicator.removeClass('alert-warning alert-danger').addClass('alert-success');
@@ -2757,36 +2757,36 @@ require_once 'config/eklaim_config.php';
                 <strong>Final iDRG:</strong> Sudah diproses sebelumnya pada ${new Date(finalIdrgRecord.completed_at).toLocaleString('id-ID')}
             `);
             statusIndicator.show();
-            
+
             // Hide Final iDRG button since it's already done
             $('#finalDrgSection').hide();
         }
-        
+
         function performFinalIdrg() {
             // Prevent multiple clicks
             if ($('#finalDrgBtn').prop('disabled')) {
                 console.log('Final iDRG sedang diproses, mohon tunggu...');
                 return;
             }
-            
+
             // Disable button to prevent multiple clicks
             $('#finalDrgBtn').prop('disabled', true);
-            
+
             // Show processing message
             showProcessingMessage('Sedang memproses Final iDRG...');
-            
+
             // Get nomor SEP from form
             const nomorSep = $('#noSEP').val();
-            
+
             console.log('Nomor SEP untuk Final iDRG:', nomorSep);
-            
+
             if (!nomorSep) {
                 hideProcessingMessage();
                 $('#finalDrgBtn').prop('disabled', false);
                 showErrorMessage('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             // Call Final iDRG API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -2799,21 +2799,21 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('Final iDRG response:', response);
-                    
+
                     hideProcessingMessage();
-                    
+
                     if (response.success === true || response.success === 'true') {
                         console.log('Final iDRG berhasil');
-                        
+
                         if (response.already_final) {
                             showSuccessMessage('iDRG sudah dalam status final!');
                         } else {
                             showSuccessMessage('Final iDRG berhasil diproses!');
                         }
-                        
+
                         // Update UI untuk menunjukkan status final
                         updateFinalIdrgStatus();
-                        
+
                         // Refresh data jika diperlukan
                         if (response.data && response.data.response_idrg) {
                             displayFinalIdrgResult(response.data.response_idrg);
@@ -2835,12 +2835,12 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function displayFinalIdrgResult(responseIdrg) {
             // Display hasil final iDRG jika ada
             if (responseIdrg) {
                 console.log('Final iDRG Result:', responseIdrg);
-                
+
                 // Update display dengan hasil final
                 if (responseIdrg.drg_code) {
                     $('#groupingDRGCode').text(responseIdrg.drg_code);
@@ -2856,7 +2856,7 @@ require_once 'config/eklaim_config.php';
                 }
             }
         }
-        
+
         function showInacbgSection() {
             // Show INACBG section if it doesn't exist
             if ($('#inacbgSection').length === 0) {
@@ -2864,7 +2864,7 @@ require_once 'config/eklaim_config.php';
             }
             $('#inacbgSection').show();
         }
-        
+
         function makeFormReadOnly() {
             // Make all form inputs read-only
             $('#jaminanSelect').prop('disabled', true);
@@ -2880,19 +2880,19 @@ require_once 'config/eklaim_config.php';
             $('#adlSubAcute').prop('readonly', true);
             $('#adlChronic').prop('readonly', true);
             $('#caraPulangSelect').prop('disabled', true);
-            
+
             // Make all cost inputs read-only
             $('.cost-input').prop('readonly', true);
-            
+
             // Disable diagnosis and procedure selects
             $('#diagnosisSelect').prop('disabled', true);
             $('#procedureSelect').prop('disabled', true);
-            
+
             // Add visual indication that form is read-only
             $('.form-control, .form-select, .form-check-input').addClass('form-control-plaintext');
             $('.form-control, .form-select').removeClass('form-control form-select');
         }
-        
+
         function changeGroupingButtonToEdit() {
             const grouperBtn = $('#grouperBtn');
             grouperBtn.html('<i class="fas fa-edit me-1"></i>Edit Ulang iDRG');
@@ -2902,17 +2902,17 @@ require_once 'config/eklaim_config.php';
                 performIdrgReedit();
             });
         }
-        
+
         function performIdrgReedit() {
             const nomorSep = $('#noSEP').val();
             if (!nomorSep) {
                 showErrorMessage('Nomor SEP tidak ditemukan!');
                 return;
             }
-            
+
             showProcessingMessage('Sedang melakukan re-edit iDRG...');
             $('#grouperBtn').prop('disabled', true);
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 method: 'POST',
@@ -2924,28 +2924,28 @@ require_once 'config/eklaim_config.php';
                 success: function(response) {
                     hideProcessingMessage();
                     $('#grouperBtn').prop('disabled', false);
-                    
+
                     if (response.success) {
                         showSuccessMessage('Re-edit iDRG berhasil! Form sekarang dapat diedit.');
-                        
+
                         // Re-enable form for editing
                         enableFormForEditing();
-                        
+
                         // Change button back to Grouping
                         const grouperBtn = $('#grouperBtn');
                         grouperBtn.html('<i class="fas fa-cogs me-1"></i>Grouping');
                         grouperBtn.removeClass('btn-warning').addClass('btn-primary');
                         grouperBtn.off('click').on('click', processIDRG);
-                        
+
                         // Hide INACBG section
                         $('#inacbgSection').hide();
-                        
+
                         // Hide grouping results
                         $('#groupingResults').hide();
-                        
+
                         // Hide final iDRG section
                         $('#finalDrgSection').hide();
-                        
+
                     } else {
                         showErrorMessage('Re-edit iDRG gagal: ' + (response.error || 'Unknown error'));
                     }
@@ -2957,7 +2957,7 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function enableFormForEditing() {
             // Re-enable all form inputs
             $('#jaminanSelect').prop('disabled', false);
@@ -2973,24 +2973,24 @@ require_once 'config/eklaim_config.php';
             $('#adlSubAcute').prop('readonly', false);
             $('#adlChronic').prop('readonly', false);
             $('#caraPulangSelect').prop('disabled', false);
-            
+
             // Re-enable cost inputs
             $('.cost-input').prop('readonly', false);
-            
+
             // Re-enable diagnosis and procedure selects
             $('#diagnosisSelect').prop('disabled', false);
             $('#procedureSelect').prop('disabled', false);
-            
+
             // Remove visual indication that form is read-only
             $('.form-control-plaintext').addClass('form-control form-select');
             $('.form-control-plaintext').removeClass('form-control-plaintext');
         }
-        
+
         function saveDataToLocalDatabase(nomorSep, callback = null) {
             console.log('Saving data to local database for nomor_sep:', nomorSep);
-            
+
             // Collect diagnosis data with improved selectors
-            const diagnosisData = [];
+            const diagnosisData = array();
             $('#diagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -2999,7 +2999,7 @@ require_once 'config/eklaim_config.php';
                     const type = order === 1 ? 'primary' : 'secondary';
                     const code = row.find('td:nth-child(2) .code-badge').text();
                     const description = row.find('td:nth-child(3)').text();
-                    
+
                     diagnosisData.push({
                         icd_code_id: dataId,
                         diagnosis_order: order,
@@ -3013,9 +3013,9 @@ require_once 'config/eklaim_config.php';
                     });
                 }
             });
-            
+
             // Collect procedure data with improved selectors
-            const procedureData = [];
+            const procedureData = array();
             $('#procedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -3025,7 +3025,7 @@ require_once 'config/eklaim_config.php';
                     const code = row.find('td:nth-child(2) .code-badge').text();
                     const description = row.find('td:nth-child(3)').text();
                     const quantity = row.find('td:nth-child(4) input').val() || 1;
-                    
+
                     procedureData.push({
                         icd_code_id: dataId,
                         procedure_order: order,
@@ -3040,7 +3040,7 @@ require_once 'config/eklaim_config.php';
                     });
                 }
             });
-            
+
             // Collect clinical data (sistole, diastole)
             const clinicalData = {
                 sistole: parseInt($('#sistole').val()) || null,
@@ -3052,7 +3052,7 @@ require_once 'config/eklaim_config.php';
                 blood_glucose: null,
                 notes: null
             };
-            
+
             // Collect detail tarif data
             const detailTarif = {
                 prosedur_non_bedah: parseCurrencyValue($('#prosedurNonBedah').val()),
@@ -3077,18 +3077,18 @@ require_once 'config/eklaim_config.php';
                 kategori_tarif: $('#kodeTarifSelect option:selected').text().split(' - ')[1] || 'TARIF RS KELAS C PEMERINTAH',
                 nama_layanan: 'Layanan Medis'
             };
-            
+
             // Get patient ID from URL
             const urlParams = new URLSearchParams(window.location.search);
             const patientId = urlParams.get('patient_id');
-            
+
             if (!patientId) {
                 console.error('Patient ID not found in URL');
                 hideProcessingMessage();
                 showErrorMessage('ID Pasien tidak ditemukan');
                 return;
             }
-            
+
             // Prepare data for API
             const saveData = {
                 patient_id: parseInt(patientId),
@@ -3133,9 +3133,9 @@ require_once 'config/eklaim_config.php';
                 detail_tarif: detailTarif,
                 clinical_data: clinicalData
             };
-            
+
             console.log('Data yang akan disimpan:', saveData);
-            
+
             // Save data to local database
             $.ajax({
                 url: 'api/save_all_coding_data.php',
@@ -3145,10 +3145,10 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('Save response:', response);
-                    
+
                     if (response.success) {
                         console.log('Data saved successfully');
-                        
+
                         // Use callback if provided, otherwise use default E-Klaim flow
                         if (callback && typeof callback === 'function') {
                             callback(nomorSep);
@@ -3169,18 +3169,18 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function performEklaimProcess(nomorSep) {
             console.log('Step 1: Performing E-Klaim process for nomor_sep:', nomorSep);
-            
+
             // Step 1: Set Claim Data
             console.log('Step 1: Setting claim data...');
             setClaimData(nomorSep);
         }
-        
+
         function setClaimData(nomorSep) {
             console.log('Step 2: Setting claim data for nomor_sep:', nomorSep);
-            
+
             // Collect claim data
             const claimData = {
                 nomor_kartu: $('#noPeserta').val(),
@@ -3215,9 +3215,9 @@ require_once 'config/eklaim_config.php';
                     sewa_alat: parseCurrencyValue($('#sewaAlat').val())
                 }
             };
-            
+
             console.log('Claim data:', claimData);
-            
+
             // Call setClaimData API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -3231,7 +3231,7 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('Set claim data response:', response);
-                    
+
                     if (response.success) {
                         console.log('Claim data set successfully, proceeding with IDRG methods...');
                         // Proceed with IDRG methods
@@ -3249,12 +3249,12 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function setIdrgMethods(nomorSep) {
             console.log('Step 3: Setting IDRG methods for nomor_sep:', nomorSep);
-            
+
             // Collect diagnosis data
-            const diagnosisData = [];
+            const diagnosisData = array();
             $('#diagnosisTableBody tr').not('.empty-table').each(function() {
                 const row = $(this);
                 diagnosisData.push({
@@ -3269,9 +3269,9 @@ require_once 'config/eklaim_config.php';
                     im: 0
                 });
             });
-            
+
             // Collect procedure data
-            const procedureData = [];
+            const procedureData = array();
             $('#procedureTableBody tr').not('.empty-table').each(function() {
                 const row = $(this);
                 procedureData.push({
@@ -3287,9 +3287,9 @@ require_once 'config/eklaim_config.php';
                     im: 0
                 });
             });
-            
+
             console.log('IDRG methods data:', { diagnosisData, procedureData });
-            
+
             // Call setIdrgMethods API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -3304,7 +3304,7 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('Set IDRG methods response:', response);
-                    
+
                     if (response.success) {
                         console.log('IDRG methods set successfully, proceeding with IDRG grouper...');
                         // Proceed with IDRG grouper
@@ -3322,10 +3322,10 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function performIdrgGrouper(nomorSep) {
             console.log('Step 4: Performing IDRG grouper for nomor_sep:', nomorSep);
-            
+
             // Call IDRG grouper API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -3339,30 +3339,30 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('IDRG grouper response:', response);
-                    
+
                     if (response.success) {
                         console.log('IDRG grouper successful');
-                        
+
                         // Display grouping results
                         if (response.data && response.data.response_idrg) {
                             displayGroupingResults(response.data.response_idrg);
                         }
-                        
+
                         // Show Final iDRG button if result is valid
                         const mdcNumber = response.data?.response_idrg?.mdc_number;
                         const drgCode = response.data?.response_idrg?.drg_code;
                         const invalidMdcCode = '36';
                         const isValidResult = mdcNumber !== invalidMdcCode && drgCode;
-                        
+
                         if (isValidResult) {
                             $('#finalDrgSection').show();
                         } else {
                             $('#finalDrgSection').hide();
                         }
-                        
+
                         hideProcessingMessage();
                         showSuccessMessage('Grouping iDRG berhasil!');
-                        
+
                     } else {
                         hideProcessingMessage();
                         showErrorMessage('Error IDRG grouper: ' + (response.error || 'Unknown error'));
@@ -3376,16 +3376,16 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function updateFinalIdrgStatus() {
             // Create a mock finalIdrgRecord for current completion
             const finalIdrgRecord = {
                 completed_at: new Date().toISOString()
             };
-            
+
             // Apply final iDRG status using the optimized function
             applyFinalIdrgStatus(finalIdrgRecord);
-            
+
             // Update status indicator untuk menunjukkan final iDRG
             const statusIndicator = $('#groupingStatusIndicator');
             statusIndicator.removeClass('alert-warning alert-danger').addClass('alert-success');
@@ -3394,7 +3394,7 @@ require_once 'config/eklaim_config.php';
                 <strong>Final iDRG:</strong> Berhasil diproses pada ${new Date().toLocaleString('id-ID')}
             `);
         }
-        
+
         function processIDRG() {
             // Validasi: Pastikan minimal ada 1 diagnosa
             const diagnosisCount = $('#diagnosisTableBody tr').not('.empty-table').length;
@@ -3403,32 +3403,32 @@ require_once 'config/eklaim_config.php';
                 showErrorMessage('Proses grouping tidak dapat dilakukan. Minimal harus ada 1 record diagnosa pada grid Diagnosa (ICD-10-IM).');
                 return;
             }
-            
+
             console.log('Validasi diagnosa berhasil:', diagnosisCount, 'diagnosa ditemukan');
-            
+
             // Show processing message
             showProcessingMessage('Sedang memproses Grouping IDRG...');
-            
+
             // Get nomor SEP from form
             const nomorSep = $('#noSEP').val();
-            
+
             console.log('Nomor SEP yang diambil:', nomorSep);
-            
+
             if (!nomorSep) {
                 hideProcessingMessage();
                 showErrorMessage('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             // Step 0: Save data to local database first
             console.log('Step 0: Saving data to local database...');
             saveDataToLocalDatabase(nomorSep, setClaimDataForGrouping);
         }
-        
-        
+
+
         function setClaimDataForGrouping(nomorSep) {
             console.log('Step 1: Setting claim data...');
-            
+
             // Collect data untuk E-Klaim setClaimData
             const claimData = {
                 nomor_kartu: $('#noPeserta').val(),
@@ -3492,9 +3492,9 @@ require_once 'config/eklaim_config.php';
                 cob_cd: $('#cobSelect').val() === 'COB' ? 1 : '#',
                 coder_nik: '<?php echo EKLAIM_CODER_NIK; ?>' // Menggunakan konstanta dari eklaim_config.php
             };
-            
+
             console.log('Claim data yang akan dikirim:', claimData);
-            
+
             // Use existing eklaim_config.php function via API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -3508,7 +3508,7 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('Set Claim Data response:', response);
-                    
+
                     if (response.success === true || response.success === 'true') {
                         console.log('Set Claim Data berhasil, melanjutkan ke Step 2...');
                         // Step 2: Set IDRG Diagnosa
@@ -3526,17 +3526,17 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function setIdrgDiagnosaForGrouping(nomorSep) {
             console.log('Step 2: Setting IDRG diagnosa...');
-            
+
             // Collect diagnosis data
-            const diagnosisData = [];
+            const diagnosisData = array();
             $('#diagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
                     const icdCode = row.find('.code-badge').text().trim();
-                    
+
                     if (icdCode && icdCode !== '-') {
                         diagnosisData.push({
                             code: icdCode
@@ -3544,18 +3544,18 @@ require_once 'config/eklaim_config.php';
                     }
                 }
             });
-            
+
             // Format diagnosa string (ICD10#ICD10#ICD10)
             const diagnosaString = diagnosisData.map(d => d.code).join('#');
-            
+
             console.log('Diagnosa string:', diagnosaString);
-            
+
             if (!diagnosaString) {
                 hideProcessingMessage();
                 showErrorMessage('Tidak ada diagnosa yang ditemukan');
                 return;
             }
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 method: 'POST',
@@ -3569,7 +3569,7 @@ require_once 'config/eklaim_config.php';
                 success: function(response) {
                     console.log('Set IDRG Diagnosa response:', response);
                     console.log('Response success status:', response.success);
-                    
+
                     if (response.success === true || response.success === 'true') {
                         console.log('Set IDRG Diagnosa berhasil, melanjutkan ke Step 3...');
                         // Step 3: Set IDRG Procedure
@@ -3588,18 +3588,18 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function setIdrgProcedureForGrouping(nomorSep) {
             console.log('Step 3: Setting IDRG procedure...');
-            
+
             // Collect procedure data
-            const procedureData = [];
+            const procedureData = array();
             $('#procedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
                     const icdCode = row.find('.code-badge').text().trim();
                     const multiplier = row.find('.quantity-input').val() || '1';
-                    
+
                     if (icdCode && icdCode !== '-') {
                         procedureData.push({
                             code: icdCode,
@@ -3608,9 +3608,9 @@ require_once 'config/eklaim_config.php';
                     }
                 }
             });
-            
+
             console.log('Procedure data collected:', procedureData.length, 'procedures found');
-            
+
             // Format procedure string (ICD9#ICD9+multiplier#ICD9)
             let procedureString = '';
             if (procedureData.length === 0) {
@@ -3626,7 +3626,7 @@ require_once 'config/eklaim_config.php';
                 }).join('#');
                 console.log('Procedure string:', procedureString);
             }
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 method: 'POST',
@@ -3640,7 +3640,7 @@ require_once 'config/eklaim_config.php';
                 success: function(response) {
                     console.log('Set IDRG Procedure response:', response);
                     console.log('Response success status:', response.success);
-                    
+
                     if (response.success === true || response.success === 'true') {
                         console.log('Set IDRG Procedure berhasil, melanjutkan ke Step 4...');
                         // Step 4: Perform Grouping
@@ -3659,7 +3659,7 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function processINACBG() {
             // Validasi: Pastikan minimal ada 1 diagnosa
             const diagnosisCount = $('#diagnosisTableBody tr').not('.empty-table').length;
@@ -3668,39 +3668,39 @@ require_once 'config/eklaim_config.php';
                 showErrorMessage('Proses grouping INACBG tidak dapat dilakukan. Minimal harus ada 1 record diagnosa pada grid Diagnosa (ICD-10-IM).');
                 return;
             }
-            
+
             console.log('Validasi diagnosa berhasil:', diagnosisCount, 'diagnosa ditemukan');
-            
+
             // Show processing message
             showProcessingMessage('Sedang memproses Grouping INACBG...');
-            
+
             // Get nomor SEP from form
             const nomorSep = $('#noSEP').val();
-            
+
             console.log('Nomor SEP yang diambil:', nomorSep);
-            
+
             if (!nomorSep) {
                 hideProcessingMessage();
                 showErrorMessage('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             // Step 0: Save data to local database first
             console.log('Step 0: Saving data to local database...');
             saveDataToLocalDatabase(nomorSep, setInacbgDiagnosaForGrouping);
         }
-        
+
         function saveInacbgDataToImportTables(nomorSep) {
             console.log('Saving INACBG data to import tables...');
-            
+
             // Collect diagnosis data from INACBG table
-            const diagnosisData = [];
+            const diagnosisData = array();
             $('#inacbgDiagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
                     const icdCode = row.find('.code-badge').text().trim();
                     const description = row.find('td:eq(1)').text().trim();
-                    
+
                     if (icdCode && icdCode !== '-') {
                         diagnosisData.push({
                             diagnosis_type: '1', // Default primer
@@ -3710,16 +3710,16 @@ require_once 'config/eklaim_config.php';
                     }
                 }
             });
-            
+
             // Collect procedure data from INACBG table
-            const procedureData = [];
+            const procedureData = array();
             $('#inacbgProcedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
                     const icdCode = row.find('.code-badge').text().trim();
                     const description = row.find('td:eq(1)').text().trim();
                     const quantity = parseInt(row.find('td:eq(2)').text().trim()) || 1;
-                    
+
                     if (icdCode && icdCode !== '-') {
                         procedureData.push({
                             procedure_type: '1', // Default primer
@@ -3730,10 +3730,10 @@ require_once 'config/eklaim_config.php';
                     }
                 }
             });
-            
+
             console.log('Collected diagnosis data:', diagnosisData.length);
             console.log('Collected procedure data:', procedureData.length);
-            
+
             // Call API to save to import tables
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -3748,7 +3748,7 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     console.log('Save INACBG to import response:', response);
-                    
+
                     if (response.success) {
                         console.log('INACBG data saved to import tables successfully');
                     } else {
@@ -3760,17 +3760,17 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function setInacbgDiagnosaForGrouping(nomorSep) {
             console.log('Step 1: Setting INACBG diagnosa...');
-            
+
             // Collect diagnosis data from INACBG table
-            const diagnosisData = [];
+            const diagnosisData = array();
             $('#inacbgDiagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
                     const icdCode = row.find('.code-badge').text().trim();
-                    
+
                     if (icdCode && icdCode !== '-') {
                         diagnosisData.push({
                             code: icdCode
@@ -3778,18 +3778,18 @@ require_once 'config/eklaim_config.php';
                     }
                 }
             });
-            
+
             // Format diagnosa string (ICD10#ICD10#ICD10)
             const diagnosaString = diagnosisData.map(d => d.code).join('#');
-            
+
             console.log('INACBG Diagnosa string:', diagnosaString);
-            
+
             if (!diagnosaString) {
                 hideProcessingMessage();
                 showErrorMessage('Tidak ada diagnosa yang ditemukan');
                 return;
             }
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 method: 'POST',
@@ -3803,7 +3803,7 @@ require_once 'config/eklaim_config.php';
                 success: function(response) {
                     console.log('Set INACBG Diagnosa response:', response);
                     console.log('Response success status:', response.success);
-                    
+
                     if (response.success === true || response.success === 'true') {
                         console.log('Set INACBG Diagnosa berhasil, melanjutkan ke Step 2...');
                         // Save INACBG data to import tables
@@ -3824,17 +3824,17 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function setInacbgProcedureForGrouping(nomorSep) {
             console.log('Step 2: Setting INACBG procedure...');
-            
+
             // Collect procedure data from INACBG table
-            const procedureData = [];
+            const procedureData = array();
             $('#inacbgProcedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
                     const icdCode = row.find('.code-badge').text().trim();
-                    
+
                     if (icdCode && icdCode !== '-') {
                         procedureData.push({
                             code: icdCode
@@ -3842,9 +3842,9 @@ require_once 'config/eklaim_config.php';
                     }
                 }
             });
-            
+
             console.log('INACBG Procedure data collected:', procedureData.length, 'procedures found');
-            
+
             // Format procedure string (ICD9#ICD9#ICD9) - INACBG tidak menggunakan multiplier
             let procedureString = '';
             if (procedureData.length === 0) {
@@ -3855,7 +3855,7 @@ require_once 'config/eklaim_config.php';
                 procedureString = procedureData.map(p => p.code).join('#');
                 console.log('INACBG Procedure string:', procedureString);
             }
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 method: 'POST',
@@ -3869,7 +3869,7 @@ require_once 'config/eklaim_config.php';
                 success: function(response) {
                     console.log('Set INACBG Procedure response:', response);
                     console.log('Response success status:', response.success);
-                    
+
                     if (response.success === true || response.success === 'true') {
                         console.log('Set INACBG Procedure berhasil, melanjutkan ke Step 3...');
                         // Save INACBG data to import tables (update with procedure data)
@@ -3890,10 +3890,10 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function performInacbgGrouping(nomorSep) {
             console.log('Step 3: Performing INACBG grouping...');
-            
+
             // Prepare request data
             const requestData = {
                 action: 'grouper',
@@ -3901,9 +3901,9 @@ require_once 'config/eklaim_config.php';
                 stage: '1',
                 grouper: 'inacbg'
             };
-            
+
             console.log('INACBG Grouping request data:', requestData);
-            
+
             // Call API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -3915,7 +3915,7 @@ require_once 'config/eklaim_config.php';
                     console.log('INACBG Grouping response:', response);
                     console.log('Response success status:', response.success);
                     hideProcessingMessage();
-                    
+
                     if (response.success === true || response.success === 'true') {
                         console.log('INACBG Grouping berhasil, menampilkan hasil...');
                         // Display INACBG grouping results
@@ -3933,10 +3933,10 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function performGrouping(nomorSep) {
             console.log('Step 4: Performing grouping...');
-            
+
             // Prepare request data
             const requestData = {
                     action: 'grouper',
@@ -3945,9 +3945,9 @@ require_once 'config/eklaim_config.php';
                 grouper: 'idrg',
                 force_api_call: true  // Force API call, skip cache
             };
-            
+
             console.log('Grouping request data:', requestData);
-            
+
             // Call API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -3959,21 +3959,21 @@ require_once 'config/eklaim_config.php';
                     console.log('Grouping response:', response);
                     console.log('Response success status:', response.success);
                     hideProcessingMessage();
-                    
+
                     if (response.success === true || response.success === 'true') {
                         console.log('Grouping berhasil, menampilkan hasil...');
-                        
+
                         // Display grouping results
                         // Handle different response data structures
                         let responseIdrgData = null;
-                        
+
                         if (response.data && response.data.response_idrg) {
                             // Standard structure: {data: {response_idrg: {...}}}
                             responseIdrgData = response.data.response_idrg;
                             console.log('Using standard structure: response.data.response_idrg');
                         } else if (response.data && typeof response.data === 'object') {
                             // Check if response.data itself contains response_idrg properties
-                            if (response.data.mdc_description || response.data.mdc_number || 
+                            if (response.data.mdc_description || response.data.mdc_number ||
                                 response.data.drg_description || response.data.drg_code) {
                                 responseIdrgData = response.data;
                                 console.log('Using direct structure: response.data contains response_idrg properties');
@@ -3988,7 +3988,7 @@ require_once 'config/eklaim_config.php';
                             showErrorMessage('No response data found');
                             return;
                         }
-                        
+
                         // Display grouping results
                         displayGroupingResults(responseIdrgData);
                     } else {
@@ -4004,20 +4004,20 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
-        
+
+
         function displayGroupingResults(data) {
             // Show the results section
             $('#groupingResults').show();
-            
+
             // Populate basic information sesuai lampiran
             $('#groupingInfo').text('INACBG @ 5 Sep 2025 22:28 - 1.0.24 / 0.2.1664.202505111134');
-            
+
             // Set jenis rawat berdasarkan data form
             const jenisRawat = $('input[name="jenisRawat"]:checked').val();
             const tglMasuk = $('#tanggalMasuk').val();
             const tglPulang = $('#tanggalPulang').val();
-            
+
             let jenisRawatText = '';
             if (jenisRawat === '1') {
                 // Rawat Inap - hitung LOS
@@ -4032,56 +4032,56 @@ require_once 'config/eklaim_config.php';
             } else {
                 jenisRawatText = 'Tidak Diketahui';
             }
-            
+
             $('#groupingJenisRawat').text(jenisRawatText);
             $('#groupingStatus').text('normal');
-            
+
             // Populate MDC dan DRG dari response_idrg (data sekarang langsung response_idrg object)
             const mdcDescription = data?.mdc_description || 'N/A';
             const mdcNumber = data?.mdc_number || 'N/A';
             const drgDescription = data?.drg_description || 'N/A';
             const drgCode = data?.drg_code || 'N/A';
-            
+
             const mdcElement = $('#groupingMDC');
             const drgElement = $('#groupingDRG');
             const mdcNumberElement = $('#groupingMDCNumber');
             const drgCodeElement = $('#groupingDRGCode');
-            
+
             // Reset labels untuk iDRG
             $('#groupingMDCLabel').text('MDC Description:');
             $('#groupingDRGLabel').text('DRG Description:');
             $('#groupingMDCNumberLabel').text('MDC Number:');
             $('#groupingDRGCodeLabel').text('DRG Code:');
-            
+
             mdcElement.text(mdcDescription);
             drgElement.text(drgDescription);
             mdcNumberElement.text(mdcNumber);
             drgCodeElement.text(drgCode);
-            
+
             // Deteksi error menggunakan helper function
             const isError = isGroupingError(mdcDescription, drgDescription, mdcNumber, drgCode);
-            
+
             // Apply error styling
             applyErrorStyling(mdcElement, drgElement, mdcNumberElement, drgCodeElement, isError);
-            
+
             // Tentukan section yang akan ditampilkan berdasarkan validitas hasil
             const invalidMdcCode = '36';
             const isValidResult = mdcNumber !== invalidMdcCode && drgCode;
             const showErrorSection = !isValidResult;
             const showFinalDrgButton = isValidResult;
-            
+
             // Show/hide sections menggunakan helper function
             toggleGroupingSections(showErrorSection, showFinalDrgButton);
-            
-            
+
+
             // Scroll to results
             $('html, body').animate({
                 scrollTop: $('#groupingResults').offset().top - 100
             }, 500);
         }
-               
+
         function getDiagnosisData() {
-            const diagnoses = [];
+            const diagnoses = array();
             $('#diagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -4094,9 +4094,9 @@ require_once 'config/eklaim_config.php';
             });
             return diagnoses;
         }
-        
+
         function getProcedureData() {
-            const procedures = [];
+            const procedures = array();
             $('#procedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -4110,7 +4110,7 @@ require_once 'config/eklaim_config.php';
             });
             return procedures;
         }
-        
+
         function getCostData() {
             return {
                 prosedurNonBedah: $('#prosedurNonBedah').val(),
@@ -4134,7 +4134,7 @@ require_once 'config/eklaim_config.php';
                 total: $('#totalTarif').text()
             };
         }
-        
+
         function populatePreviewData() {
             // Populate diagnosis
             const diagnosisList = $('#previewDiagnosis');
@@ -4142,18 +4142,18 @@ require_once 'config/eklaim_config.php';
             getDiagnosisData().forEach(function(diagnosis) {
                 diagnosisList.append(`<li><strong>${diagnosis.kode}</strong> - ${diagnosis.deskripsi} (${diagnosis.jenis})</li>`);
             });
-            
+
             // Populate procedures
             const procedureList = $('#previewProcedures');
             procedureList.empty();
             getProcedureData().forEach(function(procedure) {
                 procedureList.append(`<li><strong>${procedure.kode}</strong> - ${procedure.deskripsi} (${procedure.jenis}) - Qty: ${procedure.qty}</li>`);
             });
-            
+
             // Populate total cost
             $('#previewTotalCost').text($('#totalTarif').text());
         }
-        
+
         function showSuccessMessage(message) {
             const notification = `
                 <div class="alert alert-success alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999;">
@@ -4163,14 +4163,14 @@ require_once 'config/eklaim_config.php';
                 </div>
             `;
             $('body').append(notification);
-            
+
             setTimeout(function() {
                 $('.alert-success').fadeOut(300, function() {
                     $(this).remove();
                 });
             }, 3000);
         }
-        
+
         function showProcessingMessage(message) {
             const notification = `
                 <div class="alert alert-info alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999;">
@@ -4179,20 +4179,20 @@ require_once 'config/eklaim_config.php';
                 </div>
             `;
             $('body').append(notification);
-            
+
             setTimeout(function() {
                 $('.alert-info').fadeOut(300, function() {
                     $(this).remove();
                 });
             }, 3000);
         }
-        
+
         function hideProcessingMessage() {
             $('.alert-info').fadeOut(300, function() {
                 $(this).remove();
             });
         }
-        
+
         function showErrorMessage(message) {
             const notification = `
                 <div class="alert alert-danger alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999;">
@@ -4202,21 +4202,21 @@ require_once 'config/eklaim_config.php';
                 </div>
             `;
             $('body').append(notification);
-            
+
             setTimeout(function() {
                 $('.alert-danger').fadeOut(300, function() {
                     $(this).remove();
                 });
             }, 5000);
         }
-        
+
                  function showInvalidCodeNotification(data, type, reason) {
              // Clear any existing notifications
              $('.invalid-code-notification').remove();
-             
+
              var typeText = type === 'diagnosa' ? 'Diagnosa' : 'Prosedur';
              var title, message;
-             
+
              if (reason === 'validcode') {
                  title = `Kode ${typeText} Tidak Valid!`;
                  message = `Kode <strong>${data.code}</strong> tidak dapat dipilih karena status validcode = 0`;
@@ -4230,7 +4230,7 @@ require_once 'config/eklaim_config.php';
                  title = `Kode ${typeText} Tidak Valid!`;
                  message = `Kode <strong>${data.code}</strong> tidak dapat dipilih`;
              }
-             
+
              var notification = `
                  <div class="alert alert-danger invalid-code-notification">
                      <div class="d-flex align-items-center">
@@ -4242,9 +4242,9 @@ require_once 'config/eklaim_config.php';
                      </div>
                  </div>
              `;
-            
+
             $('body').append(notification);
-            
+
             // Auto remove after 5 seconds
             setTimeout(function() {
                 $('.invalid-code-notification').fadeOut(300, function() {
@@ -4252,7 +4252,7 @@ require_once 'config/eklaim_config.php';
                 });
             }, 5000);
         }
-         
+
          function loadSavedDiagnosisData(kunjunganId) {
              $.ajax({
                  url: `api/get_diagnosis.php?kunjungan_id=${kunjunganId}`,
@@ -4262,7 +4262,7 @@ require_once 'config/eklaim_config.php';
                      if (response.success && response.data.diagnosis_list.length > 0) {
                          // Clear existing table
                          $('#diagnosisTableBody').empty();
-                         
+
                          // Add saved diagnosis data
                          response.data.diagnosis_list.forEach(function(diagnosis) {
                              const data = {
@@ -4274,10 +4274,10 @@ require_once 'config/eklaim_config.php';
                                  asterisk: diagnosis.asterisk,
                                  im: diagnosis.im
                              };
-                             
+
                              addDiagnosisToTable(data);
                          });
-                         
+
                          console.log('Loaded saved diagnosis data:', response.data);
                      } else {
                          // Clear existing table and add empty message
@@ -4301,7 +4301,7 @@ require_once 'config/eklaim_config.php';
                  }
              });
          }
-         
+
          function loadSavedProcedureData(kunjunganId) {
              $.ajax({
                  url: `api/get_procedure.php?kunjungan_id=${kunjunganId}`,
@@ -4311,7 +4311,7 @@ require_once 'config/eklaim_config.php';
                      if (response.success && response.data.procedure_list.length > 0) {
                          // Clear existing table
                          $('#procedureTableBody').empty();
-                         
+
                          // Add saved procedure data
                          response.data.procedure_list.forEach(function(procedure) {
                              const data = {
@@ -4323,14 +4323,14 @@ require_once 'config/eklaim_config.php';
                                  asterisk: procedure.asterisk,
                                  im: procedure.im
                              };
-                             
+
                              addProcedureToTable(data);
-                             
+
                              // Set quantity
                              const row = $(`tr[data-id="${procedure.id}"]`);
                              row.find('td:nth-child(4) input').val(procedure.quantity);
                          });
-                         
+
                                                   console.log('Loaded saved procedure data:', response.data);
                      } else {
                          // Clear existing table and add empty message
@@ -4359,7 +4359,7 @@ require_once 'config/eklaim_config.php';
          function updateValidationStatus() {
              const diagnosisCount = $('#diagnosisTableBody tr:not(:has(.empty-table))').length;
              const procedureCount = $('#procedureTableBody tr:not(:has(.empty-table))').length;
-             
+
              // Update diagnosis validation status
              const diagnosisStatus = $('#diagnosisValidationStatus');
              if (diagnosisCount < 1) {
@@ -4371,24 +4371,24 @@ require_once 'config/eklaim_config.php';
                  diagnosisStatus.find('i').removeClass('fa-exclamation-triangle text-warning').addClass('fa-check-circle text-success');
                  diagnosisStatus.find('small').text(`${diagnosisCount} record(s)`).removeClass('text-warning').addClass('text-success');
              }
-             
+
              // Update procedure validation status
              const procedureStatus = $('#procedureValidationStatus');
                  procedureStatus.show().addClass('valid');
                  procedureStatus.find('i').removeClass('fa-exclamation-triangle text-warning').addClass('fa-check-circle text-success');
                  procedureStatus.find('small').text(`${procedureCount} record(s)`).removeClass('text-warning').addClass('text-success');
          }
-         
+
          // Event listeners for table changes
          // $(document).on('DOMNodeInserted DOMNodeRemoved', '#diagnosisTableBody, #procedureTableBody', function() {
          //     updateValidationStatus();
          // });
-         
+
          // Initial validation status update
          $(document).ready(function() {
              updateValidationStatus();
          });
-         
+
          function createInacbgSection() {
              // Create INACBG section HTML
              const inacbgHtml = `
@@ -4410,7 +4410,7 @@ require_once 'config/eklaim_config.php';
                                                  <i class="fas fa-stethoscope me-2"></i>
                                                  Diagnosa INACBG (ICD-10CM)
                                              </h6>
-                                             
+
                                              <div class="search-row">
                                                  <label class="search-label">Diagnosa:</label>
                                                  <div class="search-input">
@@ -4419,7 +4419,7 @@ require_once 'config/eklaim_config.php';
                                                      </select>
                                                  </div>
                                              </div>
-                                             
+
                                              <div class="table-responsive">
                                                  <table class="table table-sm table-bordered">
                                                      <thead>
@@ -4450,7 +4450,7 @@ require_once 'config/eklaim_config.php';
                                                  <i class="fas fa-procedures me-2"></i>
                                                  Prosedur INACBG (ICD-9CM)
                                              </h6>
-                                             
+
                                              <div class="search-row">
                                                  <label class="search-label">Prosedur:</label>
                                                  <div class="search-input">
@@ -4459,7 +4459,7 @@ require_once 'config/eklaim_config.php';
                                                      </select>
                                                  </div>
                                              </div>
-                                             
+
                                              <div class="table-responsive">
                                                  <table class="table table-sm table-bordered">
                                                      <thead>
@@ -4483,7 +4483,7 @@ require_once 'config/eklaim_config.php';
                                          </div>
                                      </div>
                                  </div>
-                                 
+
                                  <!-- INACBG Action Buttons -->
                                  <div class="row mt-3">
                                      <div class="col-12 text-center">
@@ -4506,14 +4506,14 @@ require_once 'config/eklaim_config.php';
                      </div>
                  </div>
              `;
-             
+
              // Insert INACBG section after the grouping results
              $('#groupingResults').after(inacbgHtml);
-             
+
              // Initialize INACBG functionality
              initializeInacbgFunctionality();
          }
-         
+
          function initializeInacbgFunctionality() {
              // Initialize INACBG diagnosis select
              $('#inacbgDiagnosisSelect').select2({
@@ -4537,7 +4537,7 @@ require_once 'config/eklaim_config.php';
                      cache: true
                  }
              });
-             
+
              // Initialize INACBG procedure select
              $('#inacbgProcedureSelect').select2({
                  placeholder: 'Pilih prosedur INACBG...',
@@ -4560,33 +4560,33 @@ require_once 'config/eklaim_config.php';
                      cache: true
                  }
              });
-             
+
              // Handle INACBG diagnosis selection
              $('#inacbgDiagnosisSelect').on('select2:select', function (e) {
                  const data = e.params.data;
                  addInacbgDiagnosis(data);
                  $(this).val(null).trigger('change');
              });
-             
+
              // Handle INACBG procedure selection
              $('#inacbgProcedureSelect').on('select2:select', function (e) {
                  const data = e.params.data;
                  addInacbgProcedure(data);
                  $(this).val(null).trigger('change');
              });
-             
+
             // Handle import coding button
             $('#importCodingBtn').on('click', function() {
                 performImportCoding();
             });
-            
+
             // Handle INACBG grouping button
             $('#inacbgGrouperBtn').on('click', function() {
                 processINACBG();
             });
-             
+
          }
-         
+
         function addInacbgDiagnosis(data) {
             // Generate unique ID if not provided
             const uniqueId = data.id || `inacbg_diag_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
@@ -4596,7 +4596,7 @@ require_once 'config/eklaim_config.php';
                 description: data.description
             }, 'inacbgDiagnosisTableBody', true);
         }
-        
+
         function addInacbgProcedure(data) {
             // Generate unique ID if not provided
             const uniqueId = data.id || `inacbg_proc_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
@@ -4606,31 +4606,31 @@ require_once 'config/eklaim_config.php';
                 description: data.description
             }, 'inacbgProcedureTableBody', true);
         }
-         
+
         function removeInacbgDiagnosis(button) {
             removeTableRow(button, 'inacbgDiagnosisTableBody');
         }
-        
+
         function removeInacbgProcedure(button) {
             removeTableRow(button, 'inacbgProcedureTableBody');
         }
-        
+
         // Fungsi untuk membuat diagnosa INACBG menjadi primary
         function makePrimaryInacbg(id, tableId) {
             const tbody = $(`#${tableId}`);
             const targetRow = tbody.find(`tr[data-id="${id}"]`);
-            
+
             if (targetRow.length > 0) {
                 // Move target row to top
                 targetRow.prependTo(tbody);
-                
+
                 // Update badge labels
                 tbody.find('tr').each(function(index) {
                     const badge = $(this).find('.badge');
                     const jenis = index === 0 ? 'Primary' : 'Secondary';
                     const badgeClass = index === 0 ? 'bg-primary' : 'bg-secondary';
                     badge.removeClass('bg-primary bg-secondary').addClass(badgeClass).text(jenis);
-                    
+
                     // Update primary button visibility
                     const primaryBtn = $(this).find('button[onclick*="makePrimaryInacbg"]');
                     if (index === 0) {
@@ -4641,23 +4641,23 @@ require_once 'config/eklaim_config.php';
                 });
             }
         }
-        
+
         // Fungsi untuk membuat prosedur INACBG menjadi primary
         function makePrimaryInacbgProcedure(id, tableId) {
             const tbody = $(`#${tableId}`);
             const targetRow = tbody.find(`tr[data-id="${id}"]`);
-            
+
             if (targetRow.length > 0) {
                 // Move target row to top
                 targetRow.prependTo(tbody);
-                
+
                 // Update badge labels
                 tbody.find('tr').each(function(index) {
                     const badge = $(this).find('.badge');
                     const jenis = index === 0 ? 'Primary' : 'Secondary';
                     const badgeClass = index === 0 ? 'bg-primary' : 'bg-secondary';
                     badge.removeClass('bg-primary bg-secondary').addClass(badgeClass).text(jenis);
-                    
+
                     // Update primary button visibility
                     const primaryBtn = $(this).find('button[onclick*="makePrimaryInacbgProcedure"]');
                     if (index === 0) {
@@ -4668,22 +4668,22 @@ require_once 'config/eklaim_config.php';
                 });
             }
         }
-        
+
         function performImportCoding() {
             // Get nomor SEP
             const nomorSep = $('#noSEP').val();
-            
+
             if (!nomorSep) {
                 showErrorMessage('Nomor SEP tidak ditemukan!');
                 return;
             }
-            
+
             // Show processing message
             showProcessingMessage('Sedang mengimport coding dari IDRG ke INACBG...');
-            
+
             // Disable button during processing
             $('#importCodingBtn').prop('disabled', true);
-            
+
             // Call API to import coding
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -4696,30 +4696,30 @@ require_once 'config/eklaim_config.php';
                 success: function(response) {
                     hideProcessingMessage();
                     $('#importCodingBtn').prop('disabled', false);
-                    
+
                     if (response.success) {
                         // Populate INACBG diagnosis grid
                         if (response.data.diagnosis && response.data.diagnosis.length > 0) {
                             populateInacbgDiagnosis(response.data.diagnosis);
                         }
-                        
+
                         // Populate INACBG procedure grid
                         if (response.data.procedure && response.data.procedure.length > 0) {
                             populateInacbgProcedure(response.data.procedure);
                         }
-                        
+
                         // Tampilkan informasi tentang delete operation
                         let deleteInfo = '';
                         if (response.delete_info) {
                             const deletedLogs = response.delete_info.deleted_log_count || 0;
                             const deletedDiagnosis = response.delete_info.deleted_diagnosis_count || 0;
                             const deletedProcedure = response.delete_info.deleted_procedure_count || 0;
-                            
+
                             if (deletedLogs > 0) {
                                 deleteInfo = ` Data lama telah dihapus: ${deletedLogs} log, ${deletedDiagnosis} diagnosa, ${deletedProcedure} prosedur.`;
                             }
                         }
-                        
+
                         showSuccessMessage('Import coding berhasil! Data diagnosa dan prosedur telah dimuat ke grid INACBG.' + deleteInfo);
                     } else {
                         showErrorMessage('Import coding gagal: ' + (response.error || 'Unknown error'));
@@ -4732,16 +4732,16 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function populateInacbgDiagnosis(diagnosisData) {
             const tableBody = $('#inacbgDiagnosisTableBody');
-            
+
             // Clear existing data
             tableBody.empty();
-            
+
             // Extract codes for validation
             const codes = diagnosisData.map(d => d.icd_code);
-            
+
             // Check codes in database
             $.ajax({
                 url: 'api/check_inacbg_codes.php',
@@ -4761,7 +4761,7 @@ require_once 'config/eklaim_config.php';
                                 isValid: isValid
                             }, 'inacbgDiagnosisTableBody', true);
                         });
-                        
+
                         // Add empty row if no data
                         if (diagnosisData.length === 0) {
                             tableBody.append(`
@@ -4800,16 +4800,16 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function populateInacbgProcedure(procedureData) {
             const tableBody = $('#inacbgProcedureTableBody');
-            
+
             // Clear existing data
             tableBody.empty();
-            
+
             // Extract codes for validation
             const codes = procedureData.map(p => p.icd_code);
-            
+
             // Check codes in database
             $.ajax({
                 url: 'api/check_inacbg_codes.php',
@@ -4829,7 +4829,7 @@ require_once 'config/eklaim_config.php';
                                 isValid: isValid
                             }, 'inacbgProcedureTableBody', true);
                         });
-                        
+
                         // Add empty row if no data
                         if (procedureData.length === 0) {
                             tableBody.append(`
@@ -4868,20 +4868,20 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function displayInacbgGroupingResults(data) {
             // Show the results section
             $('#inacbgGroupingResults').show();
-            
+
             // Populate basic information untuk INACBG
             const currentDate = new Date().toLocaleString('id-ID');
             $('#inacbgGroupingInfo').text(`INACBG @ ${currentDate} •• Kelas D •• Tarif : TARIF RS KELAS A PEMERINTAH`);
-            
+
             // Set jenis rawat berdasarkan data form
             const jenisRawat = $('input[name="jenisRawat"]:checked').val();
             const tglMasuk = $('#tanggalMasuk').val();
             const tglPulang = $('#tanggalPulang').val();
-            
+
             let jenisRawatText = '';
             if (jenisRawat === '1') {
                 // Rawat Inap - hitung LOS
@@ -4896,57 +4896,57 @@ require_once 'config/eklaim_config.php';
             } else {
                 jenisRawatText = 'Tidak Diketahui';
             }
-            
+
             $('#inacbgGroupingJenisRawat').text(jenisRawatText);
             $('#inacbgGroupingStatus').text('normal');
-            
+
             // Populate Group information dari response_inacbg
             const cbgDescription = data.response_inacbg?.cbg?.description || 'N/A';
             const cbgCode = data.response_inacbg?.cbg?.code || 'N/A';
             const baseTariff = data.response_inacbg?.base_tariff || data.response_inacbg?.tariff || '0';
-            
+
             $('#inacbgGroupingGroupDesc').text(cbgDescription);
             $('#inacbgGroupingGroupCode').text(cbgCode);
             $('#inacbgGroupingGroupAmount').text(formatCurrency(baseTariff));
-            
+
             // Set default values untuk Sub Acute dan Chronic
             $('#inacbgGroupingSubAcute').text('-');
             $('#inacbgGroupingChronic').text('-');
-            
+
             // Populate Special CMG Options
-            const specialOptions = data.special_cmg_option || [];
+            const specialOptions = data.special_cmg_option || array();
             populateSpecialOptions(specialOptions);
-            
+
             // Set Total Klaim
             $('#inacbgTotalKlaim').text(formatCurrency(baseTariff));
-            
+
             // Store base tariff and special options for reset functionality
             $('#inacbgGroupingResults').data('baseTariff', baseTariff);
             $('#inacbgGroupingResults').data('specialOptions', specialOptions);
-            
-            
+
+
             // Show Final INACBG button
             $('#inacbgFinalDrgSection').show();
-            
+
             // Scroll to results
             $('html, body').animate({
                 scrollTop: $('#inacbgGroupingResults').offset().top - 100
             }, 500);
         }
-        
+
         function populateSpecialOptions(specialOptions) {
-            
+
             // Clear existing options and add "None" option to each dropdown
             $('#inacbgSpecialProcedure').html('<option value="">None</option>');
             $('#inacbgSpecialProsthesis').html('<option value="">None</option>');
             $('#inacbgSpecialInvestigation').html('<option value="">None</option>');
             $('#inacbgSpecialDrug').html('<option value="">None</option>');
-            
+
             // Group options by type
             if (specialOptions && Array.isArray(specialOptions)) {
                 specialOptions.forEach(option => {
                     const optionHtml = `<option value="${option.code}">${option.description}</option>`;
-                    
+
                     switch(option.type) {
                         case 'Special Procedure':
                             $('#inacbgSpecialProcedure').append(optionHtml);
@@ -4964,46 +4964,46 @@ require_once 'config/eklaim_config.php';
                 });
             }
         }
-        
+
         function formatCurrency(amount) {
             if (!amount || amount === '0') return 'Rp 0';
             const numAmount = parseInt(amount);
             return 'Rp ' + numAmount.toLocaleString('id-ID');
         }
-        
+
         function performInacbgStage2() {
             // Get nomor SEP
             const nomorSep = $('#noSEP').val();
             if (!nomorSep) {
                 return;
             }
-            
+
             // Collect selected special CMG codes
-            const selectedCodes = [];
-            
+            const selectedCodes = array();
+
             // Get selected values from each dropdown
             const specialProcedure = $('#inacbgSpecialProcedure').val();
             const specialProsthesis = $('#inacbgSpecialProsthesis').val();
             const specialInvestigation = $('#inacbgSpecialInvestigation').val();
             const specialDrug = $('#inacbgSpecialDrug').val();
-            
+
             // Add non-empty values to array
             if (specialProcedure) selectedCodes.push(specialProcedure);
             if (specialProsthesis) selectedCodes.push(specialProsthesis);
             if (specialInvestigation) selectedCodes.push(specialInvestigation);
             if (specialDrug) selectedCodes.push(specialDrug);
-            
+
             console.log('Selected special CMG codes:', selectedCodes);
-            
+
             // If no special CMG selected, reset to base tariff
             if (selectedCodes.length === 0) {
                 resetToBaseTariff();
                 return;
             }
-            
+
             // Show processing message
             showProcessingMessage('Sedang memproses INACBG Stage 2...');
-            
+
             // Prepare request data
             const requestData = {
                 action: 'grouper',
@@ -5012,7 +5012,7 @@ require_once 'config/eklaim_config.php';
                 grouper: 'inacbg',
                 special_cmg: selectedCodes.join('#')
             };
-            
+
             // Call API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -5022,9 +5022,9 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     hideProcessingMessage();
-                    
+
                     console.log('INACBG Stage 2 response:', response);
-                    
+
                     if (response.success === true || response.success === 'true') {
                         // Call updateInacbgTariff with the correct data structure
                         updateInacbgTariff(response.data);
@@ -5038,22 +5038,22 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function updateInacbgTariff(data) {
             console.log('Updating INACBG tariff with data:', data);
-            
+
             // Handle different response structures
             let responseInacbg = null;
-            
+
             // Check if data has response_inacbg directly
             if (data.response_inacbg) {
                 responseInacbg = data.response_inacbg;
-            } 
+            }
             // Check if data is the response_inacbg object itself
             else if (data.cbg || data.base_tariff || data.tariff) {
                 responseInacbg = data;
             }
-            
+
             if (responseInacbg) {
                 // Update CBG code and description
                 if (responseInacbg.cbg) {
@@ -5062,40 +5062,40 @@ require_once 'config/eklaim_config.php';
                     console.log('Updated CBG code:', responseInacbg.cbg.code);
                     console.log('Updated CBG description:', responseInacbg.cbg.description);
                 }
-                
+
                 // Update base tariff and total claim
                 const newTariff = responseInacbg.tariff || responseInacbg.base_tariff || '0';
                 $('#inacbgGroupingGroupAmount').text(formatCurrency(newTariff));
                 $('#inacbgTotalKlaim').text(formatCurrency(newTariff));
                 console.log('Updated tariff:', newTariff);
-                
+
                 // Update special CMG amounts based on dropdown selections
                 updateSpecialCmgAmounts(responseInacbg);
-                
+
                 console.log('INACBG tariff updated successfully');
             } else {
                 console.error('No valid INACBG data found in response:', data);
             }
         }
-        
+
         function updateSpecialCmgAmounts(responseInacbg) {
             console.log('Updating special CMG amounts based on API response');
-            
+
             // Reset all special amounts to 0
             $('#inacbgSpecialProcedureAmount').text('Rp 0');
             $('#inacbgSpecialProsthesisAmount').text('Rp 0');
             $('#inacbgSpecialInvestigationAmount').text('Rp 0');
             $('#inacbgSpecialDrugAmount').text('Rp 0');
-            
+
             // Update amounts based on special_cmg data from API response
-            const specialCmg = responseInacbg.special_cmg || [];
-            
+            const specialCmg = responseInacbg.special_cmg || array();
+
             console.log('Special CMG from API response:', specialCmg);
-            
+
             // Update amounts based on special CMG from API response
             specialCmg.forEach(item => {
                 const amount = formatCurrency(item.tariff || '0');
-                
+
                 switch(item.type) {
                     case 'Special Procedure':
                         $('#inacbgSpecialProcedureAmount').text(amount);
@@ -5115,28 +5115,28 @@ require_once 'config/eklaim_config.php';
                         break;
                 }
             });
-            
+
             // Calculate and update total claim
             calculateTotalClaim();
         }
-        
+
         function calculateTotalClaim() {
             // Get base tariff
             const baseTariffText = $('#inacbgGroupingGroupAmount').text();
             const baseTariff = parseInt(baseTariffText.replace(/[^\d]/g, '')) || 0;
-            
+
             // Get special CMG amounts
             const procedureAmount = parseInt($('#inacbgSpecialProcedureAmount').text().replace(/[^\d]/g, '')) || 0;
             const prosthesisAmount = parseInt($('#inacbgSpecialProsthesisAmount').text().replace(/[^\d]/g, '')) || 0;
             const investigationAmount = parseInt($('#inacbgSpecialInvestigationAmount').text().replace(/[^\d]/g, '')) || 0;
             const drugAmount = parseInt($('#inacbgSpecialDrugAmount').text().replace(/[^\d]/g, '')) || 0;
-            
+
             // Calculate total
             const totalAmount = baseTariff + procedureAmount + prosthesisAmount + investigationAmount + drugAmount;
-            
+
             // Update total claim
             $('#inacbgTotalKlaim').text(formatCurrency(totalAmount.toString()));
-            
+
             console.log('Total claim calculated:', {
                 baseTariff,
                 procedureAmount,
@@ -5146,25 +5146,25 @@ require_once 'config/eklaim_config.php';
                 totalAmount
             });
         }
-        
+
         function resetToBaseTariff() {
             // Reset all special amounts to 0
             $('#inacbgSpecialProcedureAmount').text('Rp 0');
             $('#inacbgSpecialProsthesisAmount').text('Rp 0');
             $('#inacbgSpecialInvestigationAmount').text('Rp 0');
             $('#inacbgSpecialDrugAmount').text('Rp 0');
-            
+
             // Get base tariff from stored data
             const baseTariff = $('#inacbgGroupingResults').data('baseTariff');
             if (baseTariff) {
                 $('#inacbgGroupingGroupAmount').text(formatCurrency(baseTariff));
                 $('#inacbgTotalKlaim').text(formatCurrency(baseTariff));
             }
-            
+
             // Recalculate total claim
             calculateTotalClaim();
         }
-        
+
         function performFinalInacbg() {
             // Get nomor SEP
             const nomorSep = $('#noSEP').val();
@@ -5172,21 +5172,21 @@ require_once 'config/eklaim_config.php';
                 alert('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             // Show confirmation dialog
             if (!confirm('Apakah Anda yakin ingin melakukan Final INACBG? Tindakan ini akan mengunci hasil grouping.')) {
                 return;
             }
-            
+
             // Show processing message
             showProcessingMessage('Sedang memproses Final INACBG...');
-            
+
             // Prepare request data sesuai dengan koleksi Postman
             const requestData = {
                 action: 'inacbg_grouper_final',
                 nomor_sep: nomorSep
             };
-            
+
             // Call API
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
@@ -5196,28 +5196,28 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     hideProcessingMessage();
-                    
+
                     if (response.success) {
                         // Show success message
                         showSuccessMessage('Final INACBG berhasil dilakukan!');
-                        
+
                         // Set INACBG grouping results to read-only
                         setInacbgGroupingReadOnly();
-                        
+
                         // Hide Final INACBG button
                         $('#inacbgFinalDrgSection').hide();
-                        
+
                         // Show new buttons after successful finalization
                         showInacbgFinalButtons();
-                        
+
                         // Update status
                         $('#inacbgGroupingStatus').html('<span class="badge bg-success">Final</span>');
-                        
+
                         // Scroll to results
                         $('html, body').animate({
                             scrollTop: $('#inacbgGroupingResults').offset().top - 100
                         }, 500);
-                        
+
                     } else {
                         showErrorMessage('Final INACBG gagal: ' + (response.message || 'Terjadi kesalahan'));
                     }
@@ -5228,18 +5228,18 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function setInacbgGroupingReadOnly() {
             // Disable all dropdowns in INACBG grouping results
             $('#inacbgSpecialProcedure').prop('disabled', true).addClass('bg-light');
             $('#inacbgSpecialProsthesis').prop('disabled', true).addClass('bg-light');
             $('#inacbgSpecialInvestigation').prop('disabled', true).addClass('bg-light');
             $('#inacbgSpecialDrug').prop('disabled', true).addClass('bg-light');
-            
+
             // Add visual indicator that the section is read-only
             $('#inacbgGroupingResults .card-header').addClass('bg-success').removeClass('bg-info');
             $('#inacbgGroupingResults .card-title').html('<i class="fas fa-lock me-2"></i>Hasil Grouping INACBG (Final)');
-            
+
             // Add read-only indicator
             if (!$('#inacbgReadOnlyIndicator').length) {
                 $('#inacbgGroupingResults .card-body').prepend(
@@ -5250,7 +5250,7 @@ require_once 'config/eklaim_config.php';
                 );
             }
         }
-        
+
         function showInacbgFinalButtons() {
             // Create buttons section if it doesn't exist
             if (!$('#inacbgFinalButtonsSection').length) {
@@ -5279,10 +5279,10 @@ require_once 'config/eklaim_config.php';
                         </div>
                     </div>
                 `;
-                
+
                 // Insert after INACBG grouping results
                 $('#inacbgGroupingResults').after(buttonsHtml);
-                
+
                 // Bind click events
                 $('#inacbgReeditBtn').on('click', performInacbgReedit);
                 $('#finalClaimBtn').on('click', performFinalClaim);
@@ -5291,25 +5291,25 @@ require_once 'config/eklaim_config.php';
                 $('#inacbgFinalButtonsSection').show();
             }
         }
-        
+
         function performInacbgReedit() {
             const nomorSep = $('#noSEP').val();
             if (!nomorSep) {
                 alert('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             if (!confirm('Apakah Anda yakin ingin melakukan Edit Ulang INACBG? Ini akan membuka kembali form untuk diedit.')) {
                 return;
             }
-            
+
             showProcessingMessage('Sedang memproses Edit Ulang INACBG...');
-            
+
             const requestData = {
                 action: 'inacbg_grouper_reedit',
                 nomor_sep: nomorSep
             };
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 type: 'POST',
@@ -5318,22 +5318,22 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     hideProcessingMessage();
-                    
+
                     if (response.success) {
                         showSuccessMessage('Edit Ulang INACBG berhasil! Form sekarang dapat diedit.');
-                        
+
                         // Re-enable INACBG grouping section
                         setInacbgGroupingEditable();
-                        
+
                         // Hide final buttons section
                         $('#inacbgFinalButtonsSection').hide();
-                        
+
                         // Show Final INACBG button again
                         $('#inacbgFinalDrgSection').show();
-                        
+
                         // Update status
                         $('#inacbgGroupingStatus').html('<span class="badge bg-warning">Dapat Diedit</span>');
-                        
+
                     } else {
                         showErrorMessage('Edit Ulang INACBG gagal: ' + (response.message || 'Terjadi kesalahan'));
                     }
@@ -5344,26 +5344,26 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function performFinalClaim() {
             const nomorSep = $('#noSEP').val();
             if (!nomorSep) {
                 alert('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             if (!confirm('Apakah Anda yakin ingin melakukan Final Klaim? Ini akan menyelesaikan seluruh proses klaim.')) {
                 return;
             }
-            
+
             showProcessingMessage('Sedang memproses Final Klaim...');
-            
+
             const requestData = {
                 action: 'final_claim',
                 nomor_sep: nomorSep,
                 coder_nik: '<?php echo EKLAIM_CODER_NIK; ?>'
             };
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 type: 'POST',
@@ -5372,22 +5372,22 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     hideProcessingMessage();
-                    
+
                     if (response.success) {
                         showSuccessMessage('Final Klaim berhasil diproses!');
-                        
+
                         // Set entire form to read-only
                         setEntireFormReadOnly();
-                        
+
                         // Show Status Klaim layout
                         showStatusKlaimLayout();
-                        
+
                         // Update status
                         $('#inacbgGroupingStatus').html('<span class="badge bg-success">Final Klaim</span>');
-                        
+
                         // Hide final buttons section
                         $('#inacbgFinalButtonsSection').hide();
-                        
+
                     } else {
                         showErrorMessage('Final Klaim gagal: ' + (response.message || 'Terjadi kesalahan'));
                     }
@@ -5398,22 +5398,22 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function setInacbgGroupingEditable() {
             // Re-enable all dropdowns in INACBG grouping results
             $('#inacbgSpecialProcedure').prop('disabled', false).removeClass('bg-light');
             $('#inacbgSpecialProsthesis').prop('disabled', false).removeClass('bg-light');
             $('#inacbgSpecialInvestigation').prop('disabled', false).removeClass('bg-light');
             $('#inacbgSpecialDrug').prop('disabled', false).removeClass('bg-light');
-            
+
             // Remove visual indicator that the section is read-only
             $('#inacbgGroupingResults .card-header').removeClass('bg-success').addClass('bg-info');
             $('#inacbgGroupingResults .card-title').html('<i class="fas fa-calculator me-2"></i>Hasil Grouping INACBG');
-            
+
             // Remove read-only indicator
             $('#inacbgReadOnlyIndicator').remove();
         }
-        
+
         function setEntireFormReadOnly() {
             // Disable all form inputs
             $('#jaminanSelect').prop('disabled', true);
@@ -5424,7 +5424,7 @@ require_once 'config/eklaim_config.php';
             $('#noSEP').prop('readonly', true);
             $('#tanggalMasuk').prop('readonly', true);
             $('#tanggalPulang').prop('readonly', true);
-            
+
             // Disable all buttons
             $('#grouperBtn').prop('disabled', true);
             $('#finalDrgBtn').prop('disabled', true);
@@ -5433,12 +5433,12 @@ require_once 'config/eklaim_config.php';
             $('#inacbgFinalDrgBtn').prop('disabled', true);
             $('#inacbgReeditBtn').prop('disabled', true);
             $('#finalClaimBtn').prop('disabled', true);
-            
+
             // Add visual indicator
             $('.card-header').addClass('bg-secondary').removeClass('bg-primary bg-info bg-success');
             $('.card-title').prepend('<i class="fas fa-lock me-2"></i>');
         }
-        
+
         function showStatusKlaimLayout() {
             // Create Status Klaim layout if it doesn't exist
             if (!$('#statusKlaimSection').length) {
@@ -5458,7 +5458,7 @@ require_once 'config/eklaim_config.php';
                                         </h6>
                                         <p class="mb-0">Klaim telah berhasil diproses dan siap untuk dikirim ke BPJS Kesehatan.</p>
                                     </div>
-                                    
+
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="card border-success">
@@ -5540,83 +5540,83 @@ require_once 'config/eklaim_config.php';
                         </div>
                     </div>
                 `;
-                
+
                 // Insert after INACBG grouping results
                 $('#inacbgGroupingResults').after(statusKlaimHtml);
-                
+
                 // Populate status data
                 populateStatusKlaimData();
-                
+
                 // Bind click events
                 $('#cetakKlaimBtn').on('click', performCetakKlaim);
                 $('#kirimKlaimOnlineBtn').on('click', performKirimKlaimOnline);
                 $('#editUlangKlaimBtn').on('click', performEditUlangKlaim);
-                
+
             } else {
                 // Show existing status klaim section
                 $('#statusKlaimSection').show();
             }
         }
-        
+
         function populateStatusKlaimData() {
             // Populate basic data
             $('#statusKlaimSep').text($('#noSEP').val());
             $('#statusKlaimDate').text(new Date().toLocaleDateString('id-ID'));
             $('#statusKlaimCoder').text('<?php echo EKLAIM_CODER_NIK; ?>');
-            
+
             // Count diagnosis and procedure from INACBG tables
             const diagnosisCount = $('#inacbgDiagnosisTableBody tr:not(.empty-table)').length;
             const procedureCount = $('#inacbgProcedureTableBody tr:not(.empty-table)').length;
-            
+
             $('#statusKlaimDiagnosis').text(diagnosisCount);
             $('#statusKlaimProcedure').text(procedureCount);
-            
+
             // Get total claim amount
             const totalKlaim = $('#inacbgTotalKlaim').text();
             $('#statusKlaimTotal').text(totalKlaim || 'Rp 0');
         }
-        
+
         function performCetakKlaim() {
             const nomorSep = $('#noSEP').val();
             if (!nomorSep) {
                 alert('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             showProcessingMessage('Sedang mempersiapkan dokumen untuk dicetak...');
-            
+
             // Simulate print process
             setTimeout(function() {
                 hideProcessingMessage();
                 showSuccessMessage('Dokumen klaim siap untuk dicetak!');
-                
+
                 // In real implementation, this would open print dialog or download PDF
                 console.log('Printing claim for SEP:', nomorSep);
-                
+
                 // For demo purposes, show alert
                 alert('Fitur cetak klaim akan membuka dokumen PDF untuk dicetak.\n\nNomor SEP: ' + nomorSep);
-                
+
             }, 2000);
         }
-        
+
         function performKirimKlaimOnline() {
             const nomorSep = $('#noSEP').val();
             if (!nomorSep) {
                 alert('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             if (!confirm('Apakah Anda yakin ingin mengirim klaim online ke BPJS Kesehatan?')) {
                 return;
             }
-            
+
             showProcessingMessage('Sedang mengirim klaim online...');
-            
+
             const requestData = {
                 action: 'send_claim_online',
                 nomor_sep: nomorSep
             };
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 type: 'POST',
@@ -5625,10 +5625,10 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     hideProcessingMessage();
-                    
+
                     if (response.success) {
                         showSuccessMessage('Klaim berhasil dikirim online ke BPJS Kesehatan!');
-                        
+
                         // Update status to sent
                         $('#statusKlaimSection .alert-success .alert-heading').html(
                             '<i class="fas fa-paper-plane me-2"></i>Klaim Berhasil Dikirim Online'
@@ -5636,10 +5636,10 @@ require_once 'config/eklaim_config.php';
                         $('#statusKlaimSection .alert-success p').text(
                             'Klaim telah berhasil dikirim ke BPJS Kesehatan dan sedang dalam proses verifikasi.'
                         );
-                        
+
                         // Disable send button
                         $('#kirimKlaimOnlineBtn').prop('disabled', true).text('Sudah Dikirim');
-                        
+
                     } else {
                         showErrorMessage('Gagal mengirim klaim online: ' + (response.message || 'Terjadi kesalahan'));
                     }
@@ -5650,25 +5650,25 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function performEditUlangKlaim() {
             const nomorSep = $('#noSEP').val();
             if (!nomorSep) {
                 alert('Nomor SEP tidak ditemukan');
                 return;
             }
-            
+
             if (!confirm('Apakah Anda yakin ingin melakukan Edit Ulang Klaim? Ini akan membuka kembali form untuk diedit.')) {
                 return;
             }
-            
+
             showProcessingMessage('Sedang memproses Edit Ulang Klaim...');
-            
+
             const requestData = {
                 action: 'reedit_claim',
                 nomor_sep: nomorSep
             };
-            
+
             $.ajax({
                 url: 'api/eklaim_new_claim.php',
                 type: 'POST',
@@ -5677,22 +5677,22 @@ require_once 'config/eklaim_config.php';
                 dataType: 'json',
                 success: function(response) {
                     hideProcessingMessage();
-                    
+
                     if (response.success) {
                         showSuccessMessage('Edit Ulang Klaim berhasil! Form sekarang dapat diedit.');
-                        
+
                         // Re-enable entire form
                         setEntireFormEditable();
-                        
+
                         // Hide status klaim section
                         $('#statusKlaimSection').hide();
-                        
+
                         // Show Final INACBG button again
                         $('#inacbgFinalDrgSection').show();
-                        
+
                         // Update status
                         $('#inacbgGroupingStatus').html('<span class="badge bg-warning">Dapat Diedit</span>');
-                        
+
                     } else {
                         showErrorMessage('Edit Ulang Klaim gagal: ' + (response.message || 'Terjadi kesalahan'));
                     }
@@ -5703,7 +5703,7 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
         function setEntireFormEditable() {
             // Re-enable all form inputs
             $('#jaminanSelect').prop('disabled', false);
@@ -5714,17 +5714,17 @@ require_once 'config/eklaim_config.php';
             $('#noSEP').prop('readonly', false);
             $('#tanggalMasuk').prop('readonly', false);
             $('#tanggalPulang').prop('readonly', false);
-            
+
             // Re-enable all buttons
             $('#grouperBtn').prop('disabled', false);
             $('#finalDrgBtn').prop('disabled', false);
             $('#reeditBtn').prop('disabled', false);
             $('#inacbgGrouperBtn').prop('disabled', false);
             $('#inacbgFinalDrgBtn').prop('disabled', false);
-            
+
             // Re-enable INACBG grouping section
             setInacbgGroupingEditable();
-            
+
             // Remove visual indicator
             $('.card-header').removeClass('bg-secondary').addClass('bg-primary bg-info bg-success');
             $('.card-title').each(function() {
@@ -5734,7 +5734,7 @@ require_once 'config/eklaim_config.php';
                 }
             });
         }
-        
+
     </script>
 </body>
 </html>
