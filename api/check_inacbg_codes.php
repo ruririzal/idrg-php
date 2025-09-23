@@ -20,45 +20,45 @@ require_once '../config/database.php';
 try {
     // Get input data
     $input = json_decode(file_get_contents('php://input'), true);
-    
+
     if (!$input) {
         throw new Exception('Invalid JSON input');
     }
-    
-    $codes = $input['codes'] ?? [];
-    
+
+    $codes = isset($input['codes']) ? $input['codes'] : [];
+
     if (empty($codes) || !is_array($codes)) {
         throw new Exception('Codes array is required');
     }
-    
+
     // Get connection
     $pdo = getConnection();
-    
+
     // Create placeholders for IN clause
     $placeholders = str_repeat('?,', count($codes) - 1) . '?';
-    
+
     // Query untuk mendapatkan kode yang ada di database
     $sql = "SELECT id, CODE FROM inacbg_codes WHERE CODE IN ($placeholders)";
-    
+
     $stmt = $pdo->prepare($sql);
     $stmt->execute($codes);
     $existingCodes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    
+
     // Create array of existing codes
     $existingCodeList = array_column($existingCodes, 'CODE');
-    
+
     // Determine which codes are valid and which are not
     $result = [];
     foreach ($codes as $code) {
         $result[$code] = in_array($code, $existingCodeList);
     }
-    
+
     echo json_encode([
         'success' => true,
         'data' => $result,
         'message' => 'INACBG codes checked successfully'
     ]);
-    
+
 } catch (Exception $e) {
     http_response_code(400);
     echo json_encode([

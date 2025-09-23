@@ -490,7 +490,7 @@ function handleIdrgGrouperFinal($input) {
             } else {
                 return [
                     'success' => false,
-                    'error' => $message ?? 'Error processing Final iDRG',
+                    'error' => isset($message) ? $message : 'Error processing Final iDRG',
                     'data' => $response
                 ];
             }
@@ -498,7 +498,7 @@ function handleIdrgGrouperFinal($input) {
             // Response tidak successful dari sendEklaimRequest
             return [
                 'success' => false,
-                'error' => $response['error'] ?? 'Invalid response from E-Klaim',
+                'error' => isset($response['error']) ? $response['error'] : 'Invalid response from E-Klaim',
                 'data' => $response
             ];
         }
@@ -515,7 +515,7 @@ function handleIdrgGrouperFinal($input) {
  * Handle INACBG Grouper Final request
  */
 function handleInacbgGrouperFinal($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -591,7 +591,7 @@ function handleInacbgGrouperFinal($input) {
 
                 return [
                     'success' => false,
-                    'error' => $message ?? 'Gagal melakukan Final INACBG',
+                    'error' => isset($message) ? $message : 'Gagal melakukan Final INACBG',
                     'error_no' => $errorNo,
                     'data' => $response,
                     'tracking' => $trackingResult
@@ -606,7 +606,7 @@ function handleInacbgGrouperFinal($input) {
                 ['nomor_sep' => $nomorSep, 'action' => 'final_inacbg'],
                 $response,
                 'E5000', // error_code
-                $response['error'] ?? 'Invalid response from E-Klaim', // error_message
+                isset($response['error']) ? $response['error'] : 'Invalid response from E-Klaim', // error_message
                 null     // execution_time_ms
             );
 
@@ -615,7 +615,7 @@ function handleInacbgGrouperFinal($input) {
 
             return [
                 'success' => false,
-                'error' => $response['error'] ?? 'Invalid response from E-Klaim',
+                'error' => isset($response['error']) ? $response['error'] : 'Invalid response from E-Klaim',
                 'data' => $response,
                 'tracking' => $trackingResult
             ];
@@ -650,7 +650,7 @@ function handleInacbgGrouperFinal($input) {
  * Handle get INACBG import data request
  */
 function handleGetInacbgImportData($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -678,9 +678,9 @@ function handleGetInacbgImportData($input) {
  * Handle save INACBG data to import tables request
  */
 function handleSaveInacbgToImport($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
-    $diagnosisData = $input['diagnosis'] ?? [];
-    $procedureData = $input['procedure'] ?? [];
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
+    $diagnosisData = isset($input['diagnosis']) ? $input['diagnosis'] : [];
+    $procedureData = isset($input['procedure']) ? $input['procedure'] : [];
 
     if (empty($nomorSep)) {
         return [
@@ -751,7 +751,7 @@ function handleSaveInacbgToImport($input) {
  * Handle IDRG to INACBG Import request
  */
 function handleIdrgToInacbgImport($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -811,7 +811,7 @@ function handleIdrgToInacbgImport($input) {
             // Check if metadata indicates success
             if ($metadataCode == 200) {
                 // Parse response data untuk diagnosa dan prosedur
-                $data = $response['data']['data'] ?? [];
+                $data = isset($response['data']['data']) ? $response['data']['data'] : [];
                 $diagnosisData = [];
                 $procedureData = [];
 
@@ -820,8 +820,8 @@ function handleIdrgToInacbgImport($input) {
                     foreach ($data['diagnosa']['expanded'] as $diagnosis) {
                         $diagnosisData[] = [
                             'diagnosis_type' => '1', // Default primer
-                            'icd_code' => $diagnosis['code'] ?? '',
-                            'icd_description' => $diagnosis['display'] ?? ''
+                            'icd_code' => isset($diagnosis['code']) ? $diagnosis['code'] : '',
+                            'icd_description' => isset($diagnosis['display']) ? $diagnosis['display'] : ''
                         ];
                     }
                 }
@@ -831,8 +831,8 @@ function handleIdrgToInacbgImport($input) {
                     foreach ($data['procedure']['expanded'] as $procedure) {
                         $procedureData[] = [
                             'procedure_type' => '1', // Default primer
-                            'icd_code' => $procedure['code'] ?? '',
-                            'icd_description' => $procedure['display'] ?? '',
+                            'icd_code' => isset($procedure['code']) ? $procedure['code'] : '',
+                            'icd_description' => isset($procedure['display']) ? $procedure['display'] : '',
                             'quantity' => 1
                         ];
                     }
@@ -925,7 +925,7 @@ function handleIdrgToInacbgImport($input) {
                 // Prepare error result
                 $result = [
                     'success' => false,
-                    'error' => $message ?? 'Import coding gagal',
+                    'error' => isset($message) ? $message : 'Import coding gagal',
                     'error_code' => $errorNo,
                     'metadata' => $metadata
                 ];
@@ -938,7 +938,7 @@ function handleIdrgToInacbgImport($input) {
                     $requestData,
                     $result,
                     $errorNo,
-                    $message ?? 'Import coding gagal',
+                    isset($message) ? $message : 'Import coding gagal',
                     $executionTime
                 );
                 error_log("IDRG to INACBG Import tracking result (metadata error): " . json_encode($trackingResult, JSON_UNESCAPED_SLASHES));
@@ -952,7 +952,7 @@ function handleIdrgToInacbgImport($input) {
             // Prepare error result
             $result = [
                 'success' => false,
-                'error' => $response['error'] ?? 'Gagal mengimport coding',
+                'error' => isset($response['error']) ? $response['error'] : 'Gagal mengimport coding',
                 'response' => $response
             ];
 
@@ -964,7 +964,7 @@ function handleIdrgToInacbgImport($input) {
                 $requestData,
                 $result,
                 'RESPONSE_ERROR',
-                $response['error'] ?? 'Gagal mengimport coding',
+                isset($response['error']) ? $response['error'] : 'Gagal mengimport coding',
                 $executionTime
             );
             error_log("IDRG to INACBG Import tracking result (response error): " . json_encode($trackingResult, JSON_UNESCAPED_SLASHES));
@@ -1001,10 +1001,10 @@ function handleIdrgToInacbgImport($input) {
 }
 
 function handleGrouper($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
-    $stage = $input['stage'] ?? '1';
-    $grouper = $input['grouper'] ?? 'idrg';
-    $forceApiCall = $input['force_api_call'] ?? false;
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
+    $stage = isset($input['stage']) ? $input['stage'] : '1';
+    $grouper = isset($input['grouper']) ? $input['grouper'] : 'idrg';
+    $forceApiCall = isset($input['force_api_call']) ? $input['force_api_call'] : false;
 
     // Start timing untuk execution time
     $startTime = microtime(true);
@@ -1068,7 +1068,7 @@ function handleGrouper($input) {
         if ($stage === '1') {
             $result = groupInacbgStage1($nomorSep);
         } elseif ($stage === '2') {
-            $specialCmg = $input['special_cmg'] ?? '';
+            $specialCmg = isset($input['special_cmg']) ? $input['special_cmg'] : '';
             $result = groupInacbgStage2($nomorSep, $specialCmg);
         } elseif ($stage === 'final') {
             $result = groupInacbgFinal($nomorSep);
@@ -1088,7 +1088,7 @@ function handleGrouper($input) {
 
     if (isset($result['success']) && !$result['success']) {
         $status = 'error';
-        $errorMessage = $result['error'] ?? 'Unknown error';
+        $errorMessage = isset($result['error']) ? $result['error'] : 'Unknown error';
         $errorCode = 'E5000'; // Generic error code
     }
 
@@ -1150,7 +1150,7 @@ function handleGrouper($input) {
  * Handle checkGroupingStatus request
  */
 function handleCheckGroupingStatus($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1178,8 +1178,8 @@ function handleCheckGroupingStatus($input) {
  * Handle setIdrgProcedure request
  */
 function handleSetIdrgProcedure($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
-    $procedure = $input['procedure'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
+    $procedure = isset($input['procedure']) ? $input['procedure'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1214,8 +1214,8 @@ function handleSetIdrgProcedure($input) {
  * Handle setInacbgDiagnosa request
  */
 function handleSetInacbgDiagnosa($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
-    $diagnosa = $input['diagnosa'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
+    $diagnosa = isset($input['diagnosa']) ? $input['diagnosa'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1249,8 +1249,8 @@ function handleSetInacbgDiagnosa($input) {
  * Handle setInacbgProcedure request
  */
 function handleSetInacbgProcedure($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
-    $procedure = $input['procedure'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
+    $procedure = isset($input['procedure']) ? $input['procedure'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1279,7 +1279,7 @@ function handleSetInacbgProcedure($input) {
  * Handle createNewClaim request
  */
 function handleCreateNewClaim($input) {
-    $patientId = $input['patient_id'] ?? '';
+    $patientId = isset($input['patient_id']) ? $input['patient_id'] : '';
 
     if (empty($patientId)) {
         return [
@@ -1478,7 +1478,7 @@ function formatProcedureForEklaim($procedureData) {
  * Mendaftarkan SEP baru ke server E-Klaim
  */
 function handleNewClaim($input) {
-    $patientId = $input['patient_id'] ?? '';
+    $patientId = isset($input['patient_id']) ? $input['patient_id'] : '';
 
     if (empty($patientId)) {
         return [
@@ -1562,7 +1562,7 @@ function handleNewClaim($input) {
  * Handle IDRG Grouper Re-edit request
  */
 function handleIdrgGrouperReedit($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1612,14 +1612,14 @@ function handleIdrgGrouperReedit($input) {
                     'metadata' => $metadata,
                     'tracking' => [
                         'final_idrg_deleted' => $deleteResult['success'],
-                        'deleted_rows' => $deleteResult['deleted_rows'] ?? 0,
-                        'delete_message' => $deleteResult['message'] ?? $deleteResult['error'] ?? 'Unknown'
+                        'deleted_rows' => isset($deleteResult['deleted_rows']) ? $deleteResult['deleted_rows'] : 0,
+                        'delete_message' => isset($deleteResult['message']) ? $deleteResult['message'] : (isset($deleteResult['error']) ? $deleteResult['error'] : 'Unknown')
                     ]
                 ];
             } else {
                 return [
                     'success' => false,
-                    'error' => $message ?? 'Re-edit iDRG gagal',
+                    'error' => isset($message) ? $message : 'Re-edit iDRG gagal',
                     'error_code' => $errorNo,
                     'metadata' => $metadata
                 ];
@@ -1627,7 +1627,7 @@ function handleIdrgGrouperReedit($input) {
         } else {
             return [
                 'success' => false,
-                'error' => $response['error'] ?? 'Gagal melakukan re-edit iDRG',
+                'error' => isset($response['error']) ? $response['error'] : 'Gagal melakukan re-edit iDRG',
                 'response' => $response
             ];
         }
@@ -1644,7 +1644,7 @@ function handleIdrgGrouperReedit($input) {
  * Handle INACBG Grouper Re-edit request
  */
 function handleInacbgGrouperReedit($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1689,7 +1689,7 @@ function handleInacbgGrouperReedit($input) {
             } else {
                 return [
                     'success' => false,
-                    'error' => $message ?? 'Gagal melakukan Re-edit INACBG',
+                    'error' => isset($message) ? $message : 'Gagal melakukan Re-edit INACBG',
                     'error_no' => $errorNo,
                     'data' => $response
                 ];
@@ -1697,7 +1697,7 @@ function handleInacbgGrouperReedit($input) {
         } else {
             return [
                 'success' => false,
-                'error' => $response['error'] ?? 'Gagal melakukan Re-edit INACBG',
+                'error' => isset($response['error']) ? $response['error'] : 'Gagal melakukan Re-edit INACBG',
                 'response' => $response
             ];
         }
@@ -1714,7 +1714,7 @@ function handleInacbgGrouperReedit($input) {
  * Handle Final Claim request
  */
 function handleFinalClaim($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1725,7 +1725,7 @@ function handleFinalClaim($input) {
 
     try {
         // Get coder_nik from input (required for claim_final)
-        $coderNik = $input['coder_nik'] ?? '';
+        $coderNik = isset($input['coder_nik']) ? $input['coder_nik'] : '';
 
         if (empty($coderNik)) {
             return [
@@ -1769,7 +1769,7 @@ function handleFinalClaim($input) {
             } else {
                 return [
                     'success' => false,
-                    'error' => $message ?? 'Gagal melakukan Final Klaim',
+                    'error' => isset($message) ? $message : 'Gagal melakukan Final Klaim',
                     'error_no' => $errorNo,
                     'data' => $response
                 ];
@@ -1777,7 +1777,7 @@ function handleFinalClaim($input) {
         } else {
             return [
                 'success' => false,
-                'error' => $response['error'] ?? 'Gagal melakukan Final Klaim',
+                'error' => isset($response['error']) ? $response['error'] : 'Gagal melakukan Final Klaim',
                 'response' => $response
             ];
         }
@@ -1794,7 +1794,7 @@ function handleFinalClaim($input) {
  * Handle Send Claim Online request
  */
 function handleSendClaimOnline($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1839,7 +1839,7 @@ function handleSendClaimOnline($input) {
             } else {
                 return [
                     'success' => false,
-                    'error' => $message ?? 'Gagal mengirim klaim online',
+                    'error' => isset($message) ? $message : 'Gagal mengirim klaim online',
                     'error_no' => $errorNo,
                     'data' => $response
                 ];
@@ -1847,7 +1847,7 @@ function handleSendClaimOnline($input) {
         } else {
             return [
                 'success' => false,
-                'error' => $response['error'] ?? 'Gagal mengirim klaim online',
+                'error' => isset($response['error']) ? $response['error'] : 'Gagal mengirim klaim online',
                 'response' => $response
             ];
         }
@@ -1864,7 +1864,7 @@ function handleSendClaimOnline($input) {
  * Handle Get Import History request
  */
 function handleGetImportHistory($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1920,7 +1920,7 @@ function handleGetImportHistory($input) {
  * Mengaktifkan kembali form untuk diedit setelah klaim sudah final
  */
 function handleReeditClaim($input) {
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
 
     if (empty($nomorSep)) {
         return [
@@ -1948,7 +1948,7 @@ function handleReeditClaim($input) {
 
         // Log untuk debugging
         error_log("handleReeditClaim called for nomor_sep: " . $nomorSep);
-        error_log("Current claim status: " . ($claim['eklaim_status'] ?? 'null'));
+        error_log("Current claim status: " . (isset($claim['eklaim_status']) ? $claim['eklaim_status'] : 'null'));
 
         // Update status di database untuk menandai bahwa klaim bisa diedit lagi
         $stmt = $pdo->prepare("UPDATE kunjungan_pasien SET eklaim_status = 'created' WHERE nomor_sep = ?");

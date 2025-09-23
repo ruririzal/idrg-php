@@ -26,7 +26,7 @@ try {
         throw new Exception('Invalid JSON input');
     }
 
-    $nomorSep = $input['nomor_sep'] ?? '';
+    $nomorSep = isset($input['nomor_sep']) ? $input['nomor_sep'] : '';
     $methodCode = isset($input['method_code']) ? $input['method_code'] : null; // Optional method code filter
 
     if (empty($nomorSep)) {

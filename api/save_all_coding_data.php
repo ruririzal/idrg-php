@@ -35,8 +35,8 @@ try {
     }
 
     // Validate diagnosis and procedures
-    $diagnosis = $input['diagnosis'] ?? [];
-    $procedures = $input['procedures'] ?? [];
+    $diagnosis = isset($input['diagnosis']) ? $input['diagnosis'] : [];
+    $procedures = isset($input['procedures']) ? $input['procedures'] : [];
 
     // Check if procedures contain '#' (indicates no procedures)
     $hasNoProcedures = false;
@@ -56,14 +56,14 @@ try {
     // Procedures boleh kosong atau tidak ada record
 
     // Validate discharge_status
-    $dischargeStatus = $input['discharge_status'] ?? '1';
+    $dischargeStatus = isset($input['discharge_status']) ? $input['discharge_status'] : '1';
     if (!in_array($dischargeStatus, ['1', '2', '3', '4', '5'])) {
         $dischargeStatus = '1'; // Default to '1' (atas persetujuan dokter) if invalid
     }
 
     // Validate ADL scores (12-60)
-    $adlSubAcute = $input['adl_sub_acute'] ?? 0;
-    $adlChronic = $input['adl_chronic'] ?? 0;
+    $adlSubAcute = isset($input['adl_sub_acute']) ? $input['adl_sub_acute'] : 0;
+    $adlChronic = isset($input['adl_chronic']) ? $input['adl_chronic'] : 0;
 
     // Ensure ADL scores are within valid range (12-60)
     if ($adlSubAcute < 12 || $adlSubAcute > 60) {
@@ -96,20 +96,20 @@ try {
 
     $stmt = $pdo->prepare($updateKunjungan);
     $stmt->execute([
-        $input['jaminan_cara_bayar'] ?? 'JKN',
-        $input['jenis_rawat'] ?? '2',
-        $input['nama_dokter'] ?? '',
-        $input['nomor_kartu'] ?? '',
-        $input['nomor_sep'] ?? '',
-        $input['tgl_masuk'] ?? null,
-        $input['tgl_pulang'] ?? null,
+        isset($input['jaminan_cara_bayar']) ? $input['jaminan_cara_bayar'] : 'JKN',
+        isset($input['jenis_rawat']) ? $input['jenis_rawat'] : '2',
+        isset($input['nama_dokter']) ? $input['nama_dokter'] : '',
+        isset($input['nomor_kartu']) ? $input['nomor_kartu'] : '',
+        isset($input['nomor_sep']) ? $input['nomor_sep'] : '',
+        isset($input['tgl_masuk']) ? $input['tgl_masuk'] : null,
+        isset($input['tgl_pulang']) ? $input['tgl_pulang'] : null,
         $adlSubAcute,
         $adlChronic,
         $dischargeStatus,
-        $input['kelas_rawat'] ?? '3',
-        $input['cara_masuk'] ?? 'gp',
-        $input['kode_tarif'] ?? 'CP',
-        $input['covid19_status_cd'] ?? '0',
+        isset($input['kelas_rawat']) ? $input['kelas_rawat'] : '3',
+        isset($input['cara_masuk']) ? $input['cara_masuk'] : 'gp',
+        isset($input['kode_tarif']) ? $input['kode_tarif'] : 'CP',
+        isset($input['covid19_status_cd']) ? $input['covid19_status_cd'] : '0',
         $patientId
     ]);
     error_log("Updated kunjungan_pasien record for id: " . $patientId);
@@ -143,15 +143,15 @@ try {
                 $patientId,
                 $icdCodeId,
                 $index + 1,
-                $diagnosis['diagnosis_type'] ?? 'primary',
-                $diagnosis['icd_code'] ?? '',
-                $diagnosis['icd_description'] ?? '',
-                $diagnosis['validcode'] ?? 1,
-                $diagnosis['accpdx'] ?? 'Y',
-                $diagnosis['asterisk'] ?? 0,
-                $diagnosis['im'] ?? 0
+                isset($diagnosis['diagnosis_type']) ? $diagnosis['diagnosis_type'] : 'primary',
+                isset($diagnosis['icd_code']) ? $diagnosis['icd_code'] : '',
+                isset($diagnosis['icd_description']) ? $diagnosis['icd_description'] : '',
+                isset($diagnosis['validcode']) ? $diagnosis['validcode'] : 1,
+                isset($diagnosis['accpdx']) ? $diagnosis['accpdx'] : 'Y',
+                isset($diagnosis['asterisk']) ? $diagnosis['asterisk'] : 0,
+                isset($diagnosis['im']) ? $diagnosis['im'] : 0
             ]);
-            error_log("Inserted diagnosis: " . ($diagnosis['icd_code'] ?? '') . " - " . ($diagnosis['icd_description'] ?? ''));
+            error_log("Inserted diagnosis: " . (isset($diagnosis['icd_code']) ? $diagnosis['icd_code'] : '') . " - " . (isset($diagnosis['icd_description']) ? $diagnosis['icd_description'] : ''));
         }
         error_log("Total diagnosis records inserted: " . count($input['diagnosis']));
     }
@@ -201,16 +201,16 @@ try {
                     $patientId,
                     $icdCodeId,
                     $index + 1,
-                    $procedure['procedure_type'] ?? 'primary',
-                    $procedure['icd_code'] ?? '',
-                    $procedure['icd_description'] ?? '',
-                    $procedure['quantity'] ?? 1,
-                    $procedure['validcode'] ?? 1,
-                    $procedure['accpdx'] ?? 'Y',
-                    $procedure['asterisk'] ?? 0,
-                    $procedure['im'] ?? 0
+                    isset($procedure['procedure_type']) ? $procedure['procedure_type'] : 'primary',
+                    isset($procedure['icd_code']) ? $procedure['icd_code'] : '',
+                    isset($procedure['icd_description']) ? $procedure['icd_description'] : '',
+                    isset($procedure['quantity']) ? $procedure['quantity'] : 1,
+                    isset($procedure['validcode']) ? $procedure['validcode'] : 1,
+                    isset($procedure['accpdx']) ? $procedure['accpdx'] : 'Y',
+                    isset($procedure['asterisk']) ? $procedure['asterisk'] : 0,
+                    isset($procedure['im']) ? $procedure['im'] : 0
                 ]);
-                error_log("Inserted procedure: " . ($procedure['icd_code'] ?? '') . " - " . ($procedure['icd_description'] ?? ''));
+                error_log("Inserted procedure: " . (isset($procedure['icd_code']) ? $procedure['icd_code'] : '') . " - " . (isset($procedure['icd_description']) ? $procedure['icd_description'] : ''));
             }
             error_log("Total procedure records inserted: " . count($input['procedures']));
         } else {
@@ -240,27 +240,27 @@ try {
         $stmt = $pdo->prepare($insertTarif);
         $stmt->execute([
             $patientId,
-            $tarif['prosedur_non_bedah'] ?? 0,
-            $tarif['prosedur_bedah'] ?? 0,
-            $tarif['konsultasi'] ?? 0,
-            $tarif['tenaga_ahli'] ?? 0,
-            $tarif['keperawatan'] ?? 0,
-            $tarif['penunjang'] ?? 0,
-            $tarif['radiologi'] ?? 0,
-            $tarif['laboratorium'] ?? 0,
-            $tarif['pelayanan_darah'] ?? 0,
-            $tarif['rehabilitasi'] ?? 0,
-            $tarif['kamar'] ?? 0,
-            $tarif['rawat_intensif'] ?? 0,
-            $tarif['obat'] ?? 0,
-            $tarif['obat_kronis'] ?? 0,
-            $tarif['obat_kemoterapi'] ?? 0,
-            $tarif['alkes'] ?? 0,
-            $tarif['bmhp'] ?? 0,
-            $tarif['sewa_alat'] ?? 0,
-            $tarif['total_tarif'] ?? 0,
-            $tarif['kategori_tarif'] ?? null,
-            $tarif['nama_layanan'] ?? null
+            isset($tarif['prosedur_non_bedah']) ? $tarif['prosedur_non_bedah'] : 0,
+            isset($tarif['prosedur_bedah']) ? $tarif['prosedur_bedah'] : 0,
+            isset($tarif['konsultasi']) ? $tarif['konsultasi'] : 0,
+            isset($tarif['tenaga_ahli']) ? $tarif['tenaga_ahli'] : 0,
+            isset($tarif['keperawatan']) ? $tarif['keperawatan'] : 0,
+            isset($tarif['penunjang']) ? $tarif['penunjang'] : 0,
+            isset($tarif['radiologi']) ? $tarif['radiologi'] : 0,
+            isset($tarif['laboratorium']) ? $tarif['laboratorium'] : 0,
+            isset($tarif['pelayanan_darah']) ? $tarif['pelayanan_darah'] : 0,
+            isset($tarif['rehabilitasi']) ? $tarif['rehabilitasi'] : 0,
+            isset($tarif['kamar']) ? $tarif['kamar'] : 0,
+            isset($tarif['rawat_intensif']) ? $tarif['rawat_intensif'] : 0,
+            isset($tarif['obat']) ? $tarif['obat'] : 0,
+            isset($tarif['obat_kronis']) ? $tarif['obat_kronis'] : 0,
+            isset($tarif['obat_kemoterapi']) ? $tarif['obat_kemoterapi'] : 0,
+            isset($tarif['alkes']) ? $tarif['alkes'] : 0,
+            isset($tarif['bmhp']) ? $tarif['bmhp'] : 0,
+            isset($tarif['sewa_alat']) ? $tarif['sewa_alat'] : 0,
+            isset($tarif['total_tarif']) ? $tarif['total_tarif'] : 0,
+            isset($tarif['kategori_tarif']) ? $tarif['kategori_tarif'] : null,
+            isset($tarif['nama_layanan']) ? $tarif['nama_layanan'] : null
         ]);
         error_log("Inserted detail_tarif for kunjungan_id: " . $patientId);
     }

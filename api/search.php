@@ -13,9 +13,9 @@ try {
 
     $pdo = getConnection();
 
-    $system = $_GET['system'] ?? '';
-    $search = $_GET['search'] ?? '';
-    $limit = (int)($_GET['limit'] ?? 20);
+    $system = isset($_GET['system']) ? $_GET['system'] : '';
+    $search = isset($_GET['search']) ? $_GET['search'] : '';
+    $limit = (int)(isset($_GET['limit']) ? $_GET['limit'] : 20);
 
     // Validate limit
     if ($limit <= 0) $limit = 20;

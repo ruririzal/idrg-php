@@ -22,8 +22,8 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     // Get search term from query parameters
-    $searchTerm = $_GET['q'] ?? '';
-    $type = $_GET['type'] ?? 'all'; // 'diagnosis' or 'procedure' or 'all'
+    $searchTerm = isset($_GET['q']) ? $_GET['q'] : '';
+    $type = isset($_GET['type']) ? $_GET['type'] : 'all'; // 'diagnosis' or 'procedure' or 'all'
 
     // Log parameters for debugging
     error_log("INACBG API called with searchTerm: '$searchTerm', type: '$type'");
