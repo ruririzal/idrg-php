@@ -2,3 +2,4 @@
 *_ver_*
 config/database.php
 config/eklaim_config.php
+logs
