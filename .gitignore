@@ -1,3 +1,4 @@
 *_versi_*
 *_ver_*
-config/
+config/database.php
+config/eklaim_config.php
