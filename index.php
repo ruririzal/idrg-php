@@ -655,7 +655,7 @@
         function getAllPatients() {
             // This function now returns data from the current session
             // Data is loaded via AJAX in loadPatients()
-            return window.currentPatients || array();
+            return window.currentPatients || [];
         }
 
         function showError(message) {

@@ -687,7 +687,7 @@ require_once 'config/eklaim_config.php';
                     },
                     processResults: function (data, params) {
                         if (!data.success) {
-                            return { results: array() };
+                            return { results: [] };
                         }
 
                         var results = data.data.map(function(item) {
@@ -741,7 +741,7 @@ require_once 'config/eklaim_config.php';
                     },
                     processResults: function (data, params) {
                         if (!data.success) {
-                            return { results: array() };
+                            return { results: [] };
                         }
 
                         var results = data.data.map(function(item) {
@@ -1087,7 +1087,7 @@ require_once 'config/eklaim_config.php';
         function checkAndRemoveInvalidSecondaryDiagnoses() {
             var tbody = $('#diagnosisTableBody');
             var rows = tbody.find('tr:not(.empty-table)');
-            var removedDiagnoses = array();
+            var removedDiagnoses = [];
 
             // Check if there are any remaining diagnoses
             if (rows.length === 0) {
@@ -1216,7 +1216,7 @@ require_once 'config/eklaim_config.php';
         function checkAndRemoveInvalidSecondaryProcedures() {
             var tbody = $('#procedureTableBody');
             var rows = tbody.find('tr:not(.empty-table)');
-            var removedProcedures = array();
+            var removedProcedures = [];
 
             // Check if there are any remaining procedures
             if (rows.length === 0) {
@@ -2118,7 +2118,7 @@ require_once 'config/eklaim_config.php';
 
         function setDiagnosaToEklaim(nomorSep) {
             // Collect diagnosa dari tabel
-            const diagnoses = array();
+            const diagnoses = [];
             $('#diagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -2163,7 +2163,7 @@ require_once 'config/eklaim_config.php';
 
         function setProcedureToEklaim(nomorSep) {
             // Collect prosedur dari tabel
-            const procedures = array();
+            const procedures = [];
             $('#procedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -2990,7 +2990,7 @@ require_once 'config/eklaim_config.php';
             console.log('Saving data to local database for nomor_sep:', nomorSep);
 
             // Collect diagnosis data with improved selectors
-            const diagnosisData = array();
+            const diagnosisData = [];
             $('#diagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -3015,7 +3015,7 @@ require_once 'config/eklaim_config.php';
             });
 
             // Collect procedure data with improved selectors
-            const procedureData = array();
+            const procedureData = [];
             $('#procedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -3254,7 +3254,7 @@ require_once 'config/eklaim_config.php';
             console.log('Step 3: Setting IDRG methods for nomor_sep:', nomorSep);
 
             // Collect diagnosis data
-            const diagnosisData = array();
+            const diagnosisData = [];
             $('#diagnosisTableBody tr').not('.empty-table').each(function() {
                 const row = $(this);
                 diagnosisData.push({
@@ -3271,7 +3271,7 @@ require_once 'config/eklaim_config.php';
             });
 
             // Collect procedure data
-            const procedureData = array();
+            const procedureData = [];
             $('#procedureTableBody tr').not('.empty-table').each(function() {
                 const row = $(this);
                 procedureData.push({
@@ -3531,7 +3531,7 @@ require_once 'config/eklaim_config.php';
             console.log('Step 2: Setting IDRG diagnosa...');
 
             // Collect diagnosis data
-            const diagnosisData = array();
+            const diagnosisData = [];
             $('#diagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -3593,7 +3593,7 @@ require_once 'config/eklaim_config.php';
             console.log('Step 3: Setting IDRG procedure...');
 
             // Collect procedure data
-            const procedureData = array();
+            const procedureData = [];
             $('#procedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -3694,7 +3694,7 @@ require_once 'config/eklaim_config.php';
             console.log('Saving INACBG data to import tables...');
 
             // Collect diagnosis data from INACBG table
-            const diagnosisData = array();
+            const diagnosisData = [];
             $('#inacbgDiagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -3712,7 +3712,7 @@ require_once 'config/eklaim_config.php';
             });
 
             // Collect procedure data from INACBG table
-            const procedureData = array();
+            const procedureData = [];
             $('#inacbgProcedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -3765,7 +3765,7 @@ require_once 'config/eklaim_config.php';
             console.log('Step 1: Setting INACBG diagnosa...');
 
             // Collect diagnosis data from INACBG table
-            const diagnosisData = array();
+            const diagnosisData = [];
             $('#inacbgDiagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -3829,7 +3829,7 @@ require_once 'config/eklaim_config.php';
             console.log('Step 2: Setting INACBG procedure...');
 
             // Collect procedure data from INACBG table
-            const procedureData = array();
+            const procedureData = [];
             $('#inacbgProcedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -4081,7 +4081,7 @@ require_once 'config/eklaim_config.php';
         }
 
         function getDiagnosisData() {
-            const diagnoses = array();
+            const diagnoses = [];
             $('#diagnosisTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -4096,7 +4096,7 @@ require_once 'config/eklaim_config.php';
         }
 
         function getProcedureData() {
-            const procedures = array();
+            const procedures = [];
             $('#procedureTableBody tr').each(function() {
                 const row = $(this);
                 if (!row.hasClass('empty-table')) {
@@ -4914,7 +4914,7 @@ require_once 'config/eklaim_config.php';
             $('#inacbgGroupingChronic').text('-');
 
             // Populate Special CMG Options
-            const specialOptions = data.special_cmg_option || array();
+            const specialOptions = data.special_cmg_option || [];
             populateSpecialOptions(specialOptions);
 
             // Set Total Klaim
@@ -4979,7 +4979,7 @@ require_once 'config/eklaim_config.php';
             }
 
             // Collect selected special CMG codes
-            const selectedCodes = array();
+            const selectedCodes = [];
 
             // Get selected values from each dropdown
             const specialProcedure = $('#inacbgSpecialProcedure').val();
@@ -5088,7 +5088,7 @@ require_once 'config/eklaim_config.php';
             $('#inacbgSpecialDrugAmount').text('Rp 0');
 
             // Update amounts based on special_cmg data from API response
-            const specialCmg = responseInacbg.special_cmg || array();
+            const specialCmg = responseInacbg.special_cmg || [];
 
             console.log('Special CMG from API response:', specialCmg);
 
